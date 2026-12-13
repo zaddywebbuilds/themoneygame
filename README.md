@@ -2,6 +2,8 @@
 
 Long-form registration page for **THE MONEY GAME** by Dan Arubasa (Learn. Lead. Earn.).
 
+Live at https://zaddywebbuilds.github.io/themoneygame/ (GitHub Pages).
+
 Built with Vite, React and TypeScript. The page is prerendered to static HTML at build time, so the full copy is in the HTML for search engines and loads before any JavaScript runs.
 
 ## Run it
@@ -10,12 +12,16 @@ Built with Vite, React and TypeScript. The page is prerendered to static HTML at
 npm install
 npm run dev       # local preview with hot reload
 npm run build     # type-check, build and prerender into dist/
-npm run preview   # serve the built dist/ folder
+npm run preview   # serve the built dist/ folder at /themoneygame/
 ```
 
-## Deploy on Vercel
+## Publish on GitHub Pages
 
-Import the repository in Vercel. The defaults work: framework Vite, build command `npm run build`, output folder `dist`.
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the site and publishes `dist/` to GitHub Pages.
+
+One-time setting: in the repository, open **Settings > Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**. With "Deploy from a branch" selected, Pages serves the unbuilt source files and the page shows blank.
+
+The site's path is `/themoneygame/`, set in `vite.config.ts`. If the repository is renamed, the workflow passes the new name automatically.
 
 ## Change settings in one place
 
