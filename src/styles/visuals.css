@@ -493,3 +493,18 @@ section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
 
 .inv-emphasis { margin-inline: auto; text-align: center; }
 .inv-starts { max-width: 1080px; margin-inline: auto; }
+
+/* Round 4 — phone re-check fixes */
+/* Bonus galleries: keep both columns the same width on phones (long titles were stretching one). */
+.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-item, .gallery-btn, .gallery-cover, .gallery-plate, .gp-stack { min-width: 0; }
+.gallery-title { overflow-wrap: anywhere; }
+@media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1180px) {
+  .gallery-agriculture, .gallery-wealth { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* Seven-consequences ring sits centred under the heading on phones. */
+@media (max-width: 959px) { .seven-ring { margin-inline: auto; } }
+@media (max-width: 959px) { .two-windows { margin-inline: auto; } }
+/* Photos: drop the browser's default figure indent, which pushed the invitation and author photos off-centre on phones. */
+figure { margin: 0; }

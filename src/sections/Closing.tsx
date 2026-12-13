@@ -167,7 +167,7 @@ export function RegisterNow() {
             <Paras items={c.after} />
           </div>
           <div className="rn-tables" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            <table className="table table-stack rn-future">
+            <table className="table rn-future">
               <caption className="caps">Future chapter-by-chapter pricing</caption>
               <thead>
                 <tr>
