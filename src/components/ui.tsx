@@ -1,8 +1,9 @@
 import { asset } from '../data/asset';
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import manifest from '../data/imageManifest.json';
 import { naira, siteConfig } from '../data/siteConfig';
+import { track } from '../analytics';
 
 /* ---------- Inline marks: **bold** and *italic* ---------- */
 export function Rich({ text }: { text: string }) {
@@ -169,15 +170,22 @@ function RegisterDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogEl
 }
 
 export function CTA({
-  children = `Register now for ${naira(siteConfig.registrationPrice)}`,
+  children = `Get the complete package for ${naira(siteConfig.registrationPrice)}`,
   variant = 'gold',
   className = '',
+  where = 'cta',
 }: {
   children?: ReactNode;
   variant?: 'gold' | 'outline';
   className?: string;
+  /** Short name of the place on the page, for tracking only. */
+  where?: string;
 }) {
   const open = useRegister();
+  const onTrack = () => {
+    if (where === 'hero') track('hero_cta_click');
+    track(siteConfig.paymentUrl ? 'checkout_initiated' : 'register_click_pending');
+  };
   const cls = `btn btn-${variant} btn-cta ${className}`;
   const inner = (
     <>
@@ -187,13 +195,21 @@ export function CTA({
   );
   if (siteConfig.paymentUrl) {
     return (
-      <a className={cls} href={siteConfig.paymentUrl} rel="noopener">
+      <a className={cls} href={siteConfig.paymentUrl} rel="noopener" onClick={onTrack}>
         {inner}
       </a>
     );
   }
   return (
-    <button type="button" className={cls} onClick={open} aria-haspopup="dialog">
+    <button
+      type="button"
+      className={cls}
+      onClick={() => {
+        onTrack();
+        open();
+      }}
+      aria-haspopup="dialog"
+    >
       {inner}
     </button>
   );
@@ -369,6 +385,8 @@ export function HowToJoin() {
     [`Pay ${naira(siteConfig.registrationPrice)} once`, 'One registration payment. No monthly fees.'],
     ['Start learning', 'Get the 30 chapters, the 30 explainer videos and the 10 bonus eBooks.'],
   ];
+  const a = siteConfig.afterPayment;
+  const details = [a.delivery, a.timing, a.access, a.devices, a.support].filter(Boolean);
   return (
     <div className="how-join" data-reveal>
       <p className="caps how-join-title">How to join in 3 simple steps</p>
@@ -383,6 +401,33 @@ export function HowToJoin() {
           </li>
         ))}
       </ol>
+      {details.length > 0 && (
+        <div className="after-pay">
+          <p className="caps how-join-title">What happens after you pay</p>
+          <ul className="dot-list">
+            {details.map((d, i) => (
+              <li key={i}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** WhatsApp enquiry link. Renders nothing until a verified number is set in siteConfig. */
+export function whatsappHref() {
+  const n = siteConfig.whatsappNumber.replace(/[^0-9]/g, '');
+  if (!n) return '';
+  return `https://wa.me/${n}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`;
+}
+export function WhatsAppFloat() {
+  const href = whatsappHref();
+  if (!href) return null;
+  return (
+    <a className="wa-float" href={href} target="_blank" rel="noopener" onClick={() => track('whatsapp_enquiry')} aria-label="Ask a question on WhatsApp">
+      <MessageCircle size={22} strokeWidth={1.7} aria-hidden="true" />
+      <span>Ask a question</span>
+    </a>
   );
 }

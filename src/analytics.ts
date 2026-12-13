@@ -34,3 +34,23 @@ export function injectAnalytics() {
     w.fbq!('track', 'PageView');
   }
 }
+
+/**
+ * Sends one named event to whichever tracker is loaded (Meta Pixel, Google Analytics).
+ * Does nothing when neither id is set. Never pass answers, amounts or anything personal.
+ * Each event name fires at most once per page view, so repeated clicks are not double counted.
+ */
+const fired = new Set<string>();
+export function track(event: string, opts: { repeat?: boolean } = {}) {
+  if (typeof window === 'undefined') return;
+  if (!opts.repeat && fired.has(event)) return;
+  fired.add(event);
+  const w = window as unknown as { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
+  try {
+    w.gtag?.('event', event);
+    if (event === 'checkout_initiated') w.fbq?.('track', 'InitiateCheckout');
+    else w.fbq?.('trackCustom', event);
+  } catch {
+    /* tracking must never break the page */
+  }
+}

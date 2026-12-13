@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, ChevronsDownUp, ChevronsUpDown, KeyRound, Landmark, MonitorPlay, PlayCircle, Sprout, TrendingUp, Users } from 'lucide-react';
 
 const principleIcons = [Landmark, KeyRound, MonitorPlay, Users, Sprout, TrendingUp, BookOpen];
@@ -6,6 +6,8 @@ import { content } from '../data/content';
 import { modules } from '../data/curriculum';
 import { audience } from '../data/audience';
 import { siteConfig } from '../data/siteConfig';
+import { RECOMMEND_EVENT, topics } from '../data/conversion';
+import { track } from '../analytics';
 import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { BrandPlate, ModuleWheel, SixtyField, TenReaders } from '../components/Visuals';
 
@@ -123,6 +125,16 @@ export function Curriculum() {
       return next;
     });
   const allOpen = open.size === modules.length;
+  const [focus, setFocus] = useState<{ label: string; chapters: number[] } | null>(null);
+  const applyFocus = (label: string, chapters: number[]) => {
+    setFocus({ label, chapters });
+    setOpen(new Set(modules.filter((m) => m.chapters.some((ch) => chapters.includes(ch.number))).map((m) => m.number)));
+  };
+  useEffect(() => {
+    const on = (e: Event) => applyFocus('Your recommended lessons', (e as CustomEvent<number[]>).detail);
+    window.addEventListener(RECOMMEND_EVENT, on);
+    return () => window.removeEventListener(RECOMMEND_EVENT, on);
+  }, []);
 
   return (
     <section className="section charcoal curriculum" id="curriculum" aria-labelledby="curriculum-title">
@@ -139,7 +151,42 @@ export function Curriculum() {
             </div>
           </div>
         </div>
-        <div className="curriculum-grid">
+        <div className="topic-filter" data-reveal>
+          <p className="caps topic-filter-label" id="topic-filter-label">What would you like to understand better?</p>
+          <div className="topic-chips" role="group" aria-labelledby="topic-filter-label">
+            {topics.map((t) => (
+              <button
+                type="button"
+                key={t.label}
+                className={focus?.label === t.label ? 'is-active' : undefined}
+                aria-pressed={focus?.label === t.label}
+                onClick={() => {
+                  applyFocus(t.label, t.chapters);
+                  track('curriculum_filter');
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={!focus ? 'is-active' : undefined}
+              aria-pressed={!focus}
+              onClick={() => {
+                setFocus(null);
+                setOpen(new Set([modules[0].number]));
+              }}
+            >
+              View all
+            </button>
+          </div>
+          {focus && (
+            <p className="small topic-filter-note" aria-live="polite">
+              {focus.label}: {focus.chapters.length} chapters highlighted below.
+            </p>
+          )}
+        </div>
+        <div className={`curriculum-grid${focus ? ' is-focused' : ''}`}>
           <nav className="module-nav" aria-label="Curriculum modules">
             <div className="module-nav-inner">
               <ol>
@@ -195,7 +242,7 @@ export function Curriculum() {
                     <div>
                       <ol className="chapters">
                         {m.chapters.map((ch) => (
-                          <li className="chapter" key={ch.number}>
+                          <li className={`chapter${focus?.chapters.includes(ch.number) ? ' is-match' : ''}`} key={ch.number}>
                             <span className="chapter-num">{String(ch.number).padStart(2, '0')}</span>
                             <div className="chapter-body">
                               <h4 className="chapter-title">{ch.title}</h4>
@@ -222,7 +269,7 @@ export function Curriculum() {
           </div>
         </div>
         <div className="cta-row curriculum-cta" data-reveal>
-          <CTA />
+          <CTA where="curriculum">Get all 30 lessons</CTA>
           <PriceTag />
         </div>
       </div>

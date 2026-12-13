@@ -11,7 +11,7 @@ export function BonusLibrary() {
   const c = content.bonuses;
   const rows = [books.slice(0, 5), books.slice(5, 10)];
   return (
-    <section className="section dark ambient library" aria-labelledby="library-title">
+    <section className="section dark ambient library" id="bonuses" aria-labelledby="library-title">
       <div className="wrap">
         <div className="library-head">
           <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -135,7 +135,7 @@ export function AgricultureBooks() {
       <div className="wrap">
         <div className="books-head">
           <div>
-            <Eyebrow>Bonus collection 01–05</Eyebrow>
+            <Eyebrow>Bonus collection 01–05 · Explore potential business opportunities</Eyebrow>
             <Headline id="agri-title" lines={c.agricultureTitle} className="h1" />
           </div>
           <CollectionNumbers from={1} />
@@ -155,7 +155,7 @@ export function WealthBooks() {
         <div className="books-head books-head-wealth">
           <CollectionNumbers from={6} />
           <div className="books-wealth-head">
-            <Eyebrow>Bonus collection 06–10</Eyebrow>
+            <Eyebrow>Bonus collection 06–10 · Develop a more strategic approach to wealth creation</Eyebrow>
             <Headline id="wealth-title" lines={c.wealthTitle} className="h1" />
           </div>
         </div>
@@ -171,7 +171,7 @@ export function WealthBooks() {
             <h3 className="display h3">{c.worthTitle}</h3>
             <Paras items={c.worth} />
             <p className="small muted">{c.reminder}</p>
-            <CTA />
+            <CTA where="bonuses">Get the book, videos and bonuses</CTA>
           </div>
         </div>
       </div>

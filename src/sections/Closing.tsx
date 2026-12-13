@@ -11,7 +11,7 @@ import { BonusSpines, FoundingPass, TwoVsThirty, VideoReel } from '../components
 export function Author() {
   const c = content.author;
   return (
-    <section className="section light author" aria-labelledby="author-title">
+    <section className="section light author" id="author" aria-labelledby="author-title">
       <div className="wrap split split-media-left author-grid">
         <div className="split-media author-media">
           <figure className="frame author-portrait depth-img" data-reveal="image" data-depth="0.06">
@@ -120,6 +120,20 @@ export function CompletePackage() {
             </table>
             <p className="small value-clarify">{c.clarification}</p>
             <hr className="rule-gold value-rule" />
+            <div className="two-chapters" aria-label="What the same ₦10,000 buys">
+              <div className="two-ch-now">
+                <p className="caps">Today, during the founding offer</p>
+                <p className="two-ch-big">{naira(siteConfig.registrationPrice)}</p>
+                <p className="small">All 30 chapters, all 30 explainer videos and the 10 bonus eBooks.</p>
+              </div>
+              <div className="two-ch-later">
+                <p className="caps">After the founding allocations close</p>
+                <p className="two-ch-big">{naira(siteConfig.registrationPrice)}</p>
+                <p className="small">
+                  Only {Math.floor(siteConfig.registrationPrice / siteConfig.futureChapterPrice)} chapters, at {naira(siteConfig.futureChapterPrice)} each with their videos.
+                </p>
+              </div>
+            </div>
             <div className="value-price">
               <span className="value-price-amount">{naira(siteConfig.registrationPrice)}</span>
               <span className="caps">One-time founding registration</span>
@@ -340,7 +354,7 @@ export function Faq() {
       return next;
     });
   return (
-    <section className="section light faq" aria-labelledby="faq-title">
+    <section className="section light faq" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq-grid">
         <div className="faq-head">
           <div className="faq-sticky">
@@ -392,7 +406,7 @@ export function Faq() {
 export function FinalCTA() {
   const c = content.final;
   return (
-    <section className="section dark ambient grain final" aria-labelledby="final-title">
+    <section className="section dark ambient grain final" id="final" aria-labelledby="final-title">
       <div className="wrap final-grid">
         <div className="final-media" data-reveal="image">
           <FoundingPass />
@@ -414,7 +428,7 @@ export function FinalCTA() {
             <PriceTag />
           </div>
           <div data-reveal>
-            <CTA className="btn-large">Register now and start learning</CTA>
+            <CTA className="btn-large" where="final">Yes, I want the complete Money Game package</CTA>
           </div>
           <CtaNote className="final-cta-note" />
           <p className="small final-join" data-reveal>
@@ -495,22 +509,26 @@ export function StickyBar() {
     const hero = document.getElementById('top');
     const register = document.getElementById('register');
     const footer = document.querySelector('footer');
+    const final = document.getElementById('final');
     if (!hero || !('IntersectionObserver' in window)) return;
     let pastHero = false;
     let inRegister = false;
     let inFooter = false;
-    const update = () => setShow(pastHero && !inRegister && !inFooter);
+    let inFinal = false;
+    const update = () => setShow(pastHero && !inRegister && !inFooter && !inFinal);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.target === hero) pastHero = !e.isIntersecting;
         else if (e.target === register) inRegister = e.isIntersecting;
         else if (e.target === footer) inFooter = e.isIntersecting;
+        else if (e.target === final) inFinal = e.isIntersecting;
       });
       update();
     });
     io.observe(hero);
     if (register) io.observe(register);
     if (footer) io.observe(footer);
+    if (final) io.observe(final);
     return () => io.disconnect();
   }, []);
   return (
@@ -520,7 +538,7 @@ export function StickyBar() {
         <small>One-time registration</small>
       </div>
       <p className="sticky-what">THE MONEY GAME: 30 chapters, 30 explainer videos and 10 bonus eBooks</p>
-      <CTA className="sticky-cta">Register now</CTA>
+      <CTA className="sticky-cta" where="sticky">Get it for ₦10,000</CTA>
     </div>
   );
 }

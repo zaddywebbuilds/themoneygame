@@ -20,8 +20,22 @@ export const siteConfig = {
   bonusBookValue: 5000,
   affiliateCommissionRate: 0.5,
   paymentUrl: '',
+  /** Verified WhatsApp number in international form, e.g. 2348012345678. Empty hides every WhatsApp button. */
   whatsappNumber: '',
+  whatsappMessage: 'Hello, I am interested in The Money Game and would like to ask a question before registering.',
   supportEmail: '',
+
+  /**
+   * What happens after payment. Fill each line only once the client confirms it;
+   * the "What happens after you pay" list stays hidden while every line is empty.
+   */
+  afterPayment: {
+    delivery: '',
+    timing: '',
+    access: '',
+    devices: '',
+    support: '',
+  },
 
   /**
    * Product animation, shown in the hero (portrait, 448 × 640). Replace the file at this path to update it.

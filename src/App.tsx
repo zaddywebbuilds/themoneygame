@@ -1,4 +1,5 @@
-import { RegisterProvider, useDepth, useRevealObserver } from './components/ui';
+import { RegisterProvider, useDepth, useRevealObserver, WhatsAppFloat } from './components/ui';
+import { Contributions, MoneyCheck, Outcomes, SectionNav } from './sections/Conversion';
 import { Comparison, Consequences, Discovery, Gap, Hero, OfferStrip, SevenConsequences } from './sections/Opening';
 import { Audience, Curriculum, Different, ReadWatch, Reveal } from './sections/Product';
 import { AgricultureBooks, BonusLibrary, WealthBooks } from './sections/Bonuses';
@@ -14,9 +15,13 @@ export default function App() {
         Skip to content
       </a>
       <Hero />
+      <SectionNav />
       <main id="main">
         <OfferStrip />
         <Gap />
+        <Outcomes />
+        <MoneyCheck />
+        <Author />
         <Comparison />
         <Consequences />
         <SevenConsequences />
@@ -29,18 +34,19 @@ export default function App() {
         <BonusLibrary />
         <AgricultureBooks />
         <WealthBooks />
+        <Contributions />
+        <CompletePackage />
+        <RegisterNow />
         <Founding />
         <Network />
         <LearnLeadEarn />
         <Calculator />
-        <Author />
-        <CompletePackage />
-        <RegisterNow />
         <Invitation />
         <Faq />
         <FinalCTA />
       </main>
       <Footer />
+      <WhatsAppFloat />
       <StickyBar />
     </RegisterProvider>
   );

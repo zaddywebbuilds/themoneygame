@@ -8,7 +8,10 @@
  */
 export const content = {
   hero: {
-    eyebrow: 'Financial education for every Nigerian and African who earns money',
+    eyebrow: 'The financial education you wish you had received earlier',
+    benefit:
+      'Discover how to manage your salary, understand investments, recognise financial scams, prepare for unexpected expenses and start building a financial plan with what you earn today.',
+    includes: ['30 practical chapters', '30 explainer videos', '10 bonus eBooks'],
     headline: [
       'Your Parents Taught You',
       'How to Make Money.',
@@ -253,8 +256,8 @@ export const content = {
     closer: 'Learn the Game *Before You Play It.*',
   },
   bonuses: {
-    eyebrow: 'Your 10 additional bonus eBooks',
-    headline: ["Wait! There's More."],
+    eyebrow: "Wait, there's more: your 10 bonus eBooks",
+    headline: ['Once You Understand Money,', '*What Could You Build With It?*'],
     subheadline: "We've Put Together 10 Additional Wealth-Creation Resources to Help You Explore Even More Possibilities.",
     intro: [
       "Your financial education shouldn't stop at the 30 chapters of THE MONEY GAME.",
@@ -362,12 +365,11 @@ export const content = {
   },
   author: {
     eyebrow: 'The mind behind The Money Game',
-    headline: ['Meet *Dan Arubasa.*'],
-    role: 'Author of THE MONEY GAME',
+    headline: ['Meet the Man Behind', '*The Money Game.*'],
+    role: 'Dan Arubasa · Author of THE MONEY GAME',
     /** Words from the document about the book's purpose. */
     body: [
       'Dan Arubasa is the author of THE MONEY GAME: The 30 Things Your Parents Were Supposed to Have Taught You About Money — But Perhaps They Didn\'t.',
-      'Not complicated financial theories. Not motivational speeches about becoming a millionaire. Not another promise that you will become wealthy overnight. Just practical financial education that helps you understand the game you have been playing all your life.',
     ],
     quote: 'This is not about blaming our parents. They gave us what they knew. But we now have an opportunity to change what gets passed from one generation to another.',
     /** Add verified biography paragraphs here when supplied. Nothing shows until then. */
@@ -375,7 +377,7 @@ export const content = {
   },
   complete: {
     eyebrow: 'The complete founding-participant offer',
-    headline: ["Here's Everything You Get", 'When You Register for *Just ₦10,000!*'],
+    headline: ['What Your ₦10,000', '*Gives You Today.*'],
     lead: "Let's put everything together.",
     main: {
       title: 'Your Main Product',

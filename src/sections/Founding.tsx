@@ -1,5 +1,6 @@
 import { asset } from '../data/asset';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { track } from '../analytics';
 import { content } from '../data/content';
 import { commissionExamples } from '../data/pricing';
 import map from '../data/africaMap.json';
@@ -258,7 +259,12 @@ export function Calculator() {
           </div>
         </dl>
         </div>
-        <div className="calc plate" data-reveal>
+        <p className="calc-disclosure small" data-reveal>
+          {c.disclosure}
+        </p>
+        <details className="calc-more" onToggle={(e) => (e.currentTarget as HTMLDetailsElement).open && track('affiliate_calculator_opened')}>
+          <summary className="btn btn-outline calc-more-toggle">Explore the optional affiliate opportunity</summary>
+        <div className="calc plate">
           <div className="calc-inputs">
             <label className="caps calc-label" htmlFor="calc-range">
               Successful registrations
@@ -307,11 +313,8 @@ export function Calculator() {
             </p>
           </div>
         </div>
-        <p className="calc-disclosure small" data-reveal>
-          {c.disclosure}
-        </p>
         <div className="calc-examples">
-        <table className="table calc-table" data-reveal>
+        <table className="table calc-table">
           <caption className="sr-only">Illustrative commission examples</caption>
           <thead>
             <tr>
@@ -330,7 +333,7 @@ export function Calculator() {
             ))}
           </tbody>
         </table>
-        <div className="calc-bars" aria-hidden="true" data-reveal>
+        <div className="calc-bars" aria-hidden="true">
           {commissionExamples.map((n, i) => (
             <span key={n} className={`cb-bar${referrals === n ? ' is-active' : ''}`} style={{ ['--h' as string]: Math.max(4, n), ['--d' as string]: `${i * 90}ms` }}>
               <span className="cb-val">{naira(n * fee * rate)}</span>
@@ -340,6 +343,7 @@ export function Calculator() {
           ))}
         </div>
         </div>
+        </details>
         <div className="cta-row calc-cta" data-reveal>
           <CTA />
           <PriceTag />

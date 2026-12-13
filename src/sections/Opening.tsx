@@ -1,7 +1,7 @@
 import { Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { content } from '../data/content';
 import { naira, siteConfig } from '../data/siteConfig';
-import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich, CtaNote } from '../components/ui';
+import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { HeroVideo } from '../components/HeroVideo';
 import { Book3D, ChapterBoard, SevenRing, ThirtyWall, TwoPaths } from '../components/Visuals';
 
@@ -22,20 +22,27 @@ export function Hero() {
         <div className="hero-copy">
           <Eyebrow className="hero-eyebrow">{c.eyebrow}</Eyebrow>
           <Headline as="h1" lines={c.headline} className="h-hero hero-title" />
-          <p className="hero-subtitle serif-italic" data-reveal style={{ ['--d' as string]: '380ms' }}>
-            {c.subtitle}
+          <p className="hero-benefit" data-reveal style={{ ['--d' as string]: '380ms' }}>
+            {c.benefit}
           </p>
-          <p className="hero-format caps" data-reveal style={{ ['--d' as string]: '460ms' }}>
-            {c.format}
-          </p>
+          <ul className="hero-includes" data-reveal style={{ ['--d' as string]: '460ms' }}>
+            {c.includes.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
           <div className="hero-actions" data-reveal style={{ ['--d' as string]: '540ms' }}>
-            <CTA />
-            <PriceTag />
+            <CTA where="hero">Get the complete Money Game package</CTA>
+            <PriceTag label="One-time payment" />
           </div>
-          <CtaNote className="hero-cta-note" />
           <a className="text-link hero-explore" href="#curriculum" data-reveal style={{ ['--d' as string]: '620ms' }}>
             Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
           </a>
+          <p className="hero-subtitle serif-italic" data-reveal>
+            {c.subtitle}
+          </p>
+          <p className="hero-format caps" data-reveal>
+            {c.format}
+          </p>
           <div className="hero-intro">
             <div className="hero-intro-inner measure" data-reveal>
               <Paras items={c.intro} />
