@@ -19,3 +19,14 @@
 /* Tighter breaks inside long sections. */
 .different-lead { margin-top: clamp(26px, 3vw, 44px); }
 .invitation .inv-cols { align-items: center; }
+
+/* Phones: the bonus eBooks become a swipeable shelf instead of a long stack. */
+@media (max-width: 759px) {
+  .gallery {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%;
+    gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--pad-x)); padding: 6px var(--pad-x) 18px;
+    scroll-padding-inline: var(--pad-x); scrollbar-width: thin;
+  }
+  .gallery .gallery-item { scroll-snap-align: start; grid-column: auto !important; transform: none !important; }
+}
