@@ -5,7 +5,7 @@ import { commissionExamples } from '../data/pricing';
 import map from '../data/africaMap.json';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag } from '../components/ui';
-import { CityGrid, HundredGrid, LeaderSeal } from '../components/Visuals';
+import { CityGrid, HundredGrid, LeaderSeal, LleSteps, TwoWindows } from '../components/Visuals';
 
 /* 16 — The founding-participant opportunity */
 export function Founding() {
@@ -18,9 +18,12 @@ export function Founding() {
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <Headline id="founding-title" lines={c.headline} className="h1" />
           </div>
-          <p className="lede founding-intro" data-reveal>
-            {c.intro}
-          </p>
+          <div className="head-aside">
+            <TwoWindows />
+            <p className="lede founding-intro" data-reveal>
+              {c.intro}
+            </p>
+          </div>
         </div>
         <div className="opps">
           {[c.one, c.two].map((o, i) => (
@@ -122,11 +125,14 @@ export function LearnLeadEarn() {
     <section className="section light lle" aria-labelledby="lle-title">
       <div className="wrap">
         <div className="lle-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="lle-title" lines={c.headline} className="h2" />
-          <div className="prose lle-intro" data-reveal>
-            <Paras items={c.intro} />
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="lle-title" lines={c.headline} className="h2" />
+            <div className="prose lle-intro" data-reveal>
+              <Paras items={c.intro} />
+            </div>
           </div>
+          <LleSteps />
         </div>
 
         <article className="lle-row lle-learn">
@@ -233,9 +239,10 @@ export function Calculator() {
     <section className="section burgundy ambient calculator" id="calculator" aria-labelledby="calc-title">
       <div className="wrap">
         <div className="calc-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="calc-title" lines={c.headline} className="h1" />
-        </div>
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="calc-title" lines={c.headline} className="h1" />
+          </div>
         <dl className="calc-facts" data-reveal>
           <div>
             <dt>Registration fee</dt>
@@ -250,6 +257,7 @@ export function Calculator() {
             <dd>{naira(fee * rate)}</dd>
           </div>
         </dl>
+        </div>
         <div className="calc plate" data-reveal>
           <div className="calc-inputs">
             <label className="caps calc-label" htmlFor="calc-range">
@@ -302,6 +310,7 @@ export function Calculator() {
         <p className="calc-disclosure small" data-reveal>
           {c.disclosure}
         </p>
+        <div className="calc-examples">
         <table className="table calc-table" data-reveal>
           <caption className="sr-only">Illustrative commission examples</caption>
           <thead>
@@ -321,6 +330,16 @@ export function Calculator() {
             ))}
           </tbody>
         </table>
+        <div className="calc-bars" aria-hidden="true" data-reveal>
+          {commissionExamples.map((n, i) => (
+            <span key={n} className={`cb-bar${referrals === n ? ' is-active' : ''}`} style={{ ['--h' as string]: Math.max(4, n), ['--d' as string]: `${i * 90}ms` }}>
+              <span className="cb-val">{naira(n * fee * rate)}</span>
+              <span className="cb-fill" />
+              <span className="cb-n">{n}</span>
+            </span>
+          ))}
+        </div>
+        </div>
         <div className="cta-row calc-cta" data-reveal>
           <CTA />
           <PriceTag />

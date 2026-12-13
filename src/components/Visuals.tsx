@@ -2,7 +2,7 @@
  * Designed visuals for places where no photograph fits.
  * Each one is drawn in code from the page's own facts and copy, so no photo is repeated on the page.
  */
-import { BookOpen, Play } from 'lucide-react';
+import { BookOpen, Play, User } from 'lucide-react';
 import { modules } from '../data/curriculum';
 import { books } from '../data/bonuses';
 import { naira, siteConfig } from '../data/siteConfig';
@@ -197,7 +197,7 @@ export function BonusSpines() {
       {books.map((b, i) => {
         const s = spines[b.slug];
         return (
-          <span className="spine" key={b.slug} style={{ ['--bg' as string]: s.bg, ['--fg' as string]: s.fg, ['--i' as string]: i }}>
+          <span className="spine" key={b.slug} style={{ ['--bg' as string]: s.bg, ['--fg' as string]: s.fg, ['--i' as string]: i, height: `${78 + ((i * 7) % 5) * 5.5}%` }}>
             <span className="spine-num">{b.number}</span>
             <span className="spine-label">{s.label}</span>
             <span className="spine-author">Dan Arubasa</span>
@@ -249,6 +249,205 @@ export function FoundingPass() {
         <span className="fp-notch fp-notch-l" />
         <span className="fp-notch fp-notch-r" />
       </div>
+    </div>
+  );
+}
+
+/* 30 chapters plus 30 videos: sixty squares, filled in two colours. */
+export function SixtyField() {
+  return (
+    <div className="sixty" aria-hidden="true">
+      <div className="sixty-field">
+        {Array.from({ length: 60 }, (_, i) => (
+          <span key={i} className={i < 30 ? 'sx-book' : 'sx-video'} style={{ ['--i' as string]: i }}>
+            {i < 30 ? <BookOpen size={12} strokeWidth={1.5} /> : <Play size={10} strokeWidth={1.8} />}
+          </span>
+        ))}
+      </div>
+      <p className="sixty-sum">
+        <span>30</span>+<span>30</span>=<strong>60</strong>
+      </p>
+    </div>
+  );
+}
+
+/* The curriculum as a wheel: one arc per module, sized by its number of lessons. */
+export function ModuleWheel() {
+  const total = modules.reduce((n, m) => n + m.chapters.length, 0);
+  const r = 104;
+  const c = 2 * Math.PI * r;
+  const gap = 6;
+  let offset = 0;
+  return (
+    <div className="module-wheel" data-reveal aria-hidden="true">
+      <svg viewBox="0 0 260 260">
+        <circle cx="130" cy="130" r={r} className="mw-track" />
+        {modules.map((m, i) => {
+          const len = (m.chapters.length / total) * c;
+          const seg = (
+            <circle
+              key={m.number}
+              cx="130"
+              cy="130"
+              r={r}
+              className={`mw-seg mw-seg-${i % 5}`}
+              strokeDasharray={`${len - gap} ${c - len + gap}`}
+              strokeDashoffset={-offset}
+              transform="rotate(-90 130 130)"
+              style={{ ['--i' as string]: i }}
+            />
+          );
+          offset += len;
+          return seg;
+        })}
+        <text x="130" y="138" textAnchor="middle" className="mw-num">
+          {total}
+        </text>
+        <text x="130" y="162" textAnchor="middle" className="mw-label">
+          LESSONS
+        </text>
+      </svg>
+      <ul className="mw-key">
+        {modules.map((m, i) => (
+          <li key={m.number}>
+            <span className={`mw-dot mw-seg-${i % 5}`} />
+            <span className="mw-key-num">{m.number}</span>
+            <span>{m.chapters.length} lessons</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* Ten kinds of reader: ten numbered places. */
+export function TenReaders() {
+  return (
+    <div className="ten-readers" data-reveal aria-hidden="true">
+      {Array.from({ length: 10 }, (_, i) => (
+        <span key={i} style={{ ['--i' as string]: i }}>
+          <User size={18} strokeWidth={1.3} />
+          <em>{pad(i + 1)}</em>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Fills the eighth place beside principle seven: the brand mark and its slogan. */
+export function BrandPlate() {
+  return (
+    <li className="brand-plate" aria-hidden="true" data-reveal>
+      <span className="bp-diamond" />
+      <span className="bp-name">The Money Game</span>
+      <span className="bp-rule" />
+      <span className="caps bp-slogan">{siteConfig.slogan}</span>
+      <span className="caps bp-author">Dan Arubasa</span>
+    </li>
+  );
+}
+
+/* A collection's five bonus numbers, set large beside its heading. */
+export function CollectionNumbers({ from }: { from: number }) {
+  return (
+    <div className="coll-nums" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span key={i} className="coll-num" data-reveal style={{ ['--d' as string]: `${i * 80}ms` }}>
+          {pad(from + i)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Closes a five-book gallery where the grid has a sixth cell: the five titles as spines. */
+export function GalleryPlate({ titles, label }: { titles: string[]; label: string }) {
+  return (
+    <li className="gallery-plate" aria-hidden="true" data-reveal>
+      <span className="gp-stack">
+        {titles.map((t, i) => (
+          <span key={t} className={`gp-spine gp-spine-${i}`}>
+            <span>{t}</span>
+          </span>
+        ))}
+      </span>
+      <span className="gp-label caps">{label}</span>
+    </li>
+  );
+}
+
+/* Ten eBooks at their stated value each, summed into the combined figure beside it. */
+export function TenTally() {
+  return (
+    <div className="ten-tally" aria-hidden="true">
+      <div className="tt-grid">
+        {books.map((b, i) => (
+          <span key={b.slug} className={`tt-book ${i < 5 ? 'tt-agri' : 'tt-wealth'}`} data-reveal style={{ ['--d' as string]: `${i * 60}ms` }}>
+            <span className="tt-n">{pad(i + 1)}</span>
+            <span className="tt-v">{naira(b.value)}</span>
+          </span>
+        ))}
+      </div>
+      <span className="tt-sum caps">10 × {naira(5000)}</span>
+    </div>
+  );
+}
+
+/* "Two distinct participation windows": two lit arches, one for each opportunity. */
+export function TwoWindows() {
+  return (
+    <div className="two-windows" aria-hidden="true">
+      {['Opportunity 1', 'Opportunity 2'].map((l, i) => (
+        <span key={l} className={`wn-arch wn-arch-${i}`} data-reveal style={{ ['--d' as string]: `${i * 160}ms` }}>
+          <span className="wn-light" />
+          <span className="wn-label caps">{l}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Learn, Lead, Earn: three rising steps, one for each experience below. */
+export function LleSteps() {
+  const steps = ['Learn', 'Lead', 'Earn'];
+  return (
+    <div className="lle-steps" aria-hidden="true">
+      {steps.map((w, i) => (
+        <span key={w} className={`lx-step lx-step-${i}`} data-reveal style={{ ['--d' as string]: `${i * 140}ms` }}>
+          <span className="lx-num caps">Experience {pad(i + 1)}</span>
+          <span className="lx-word">{w}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* "The price of two chapters could give you access to all thirty": 2 tiles against 30, same price. */
+export function TwoVsThirty() {
+  const rows = [
+    { label: 'Chapter by chapter, later', n: 2, price: naira(10000), cls: 'tv-later' },
+    { label: 'Founding registration, now', n: 30, price: naira(siteConfig.registrationPrice), cls: 'tv-now' },
+  ];
+  return (
+    <div className="two-vs-thirty" aria-hidden="true">
+      {rows.map((r, k) => (
+        <div key={r.cls} className={`tv-row ${r.cls}`} data-reveal style={{ ['--d' as string]: `${k * 180}ms` }}>
+          <span className="tv-label caps">{r.label}</span>
+          <span className="tv-tiles">
+            {Array.from({ length: 30 }, (_, i) => (
+              <span key={i} className={i < r.n ? 'on' : undefined}>
+                {i < r.n ? pad(i + 1) : ''}
+              </span>
+            ))}
+          </span>
+          <span className="tv-foot">
+            <span className="tv-count">
+              {r.n} {r.n === 30 ? 'chapters + 30 videos' : 'chapters'}
+            </span>
+            <span className="tv-price">{r.price}</span>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

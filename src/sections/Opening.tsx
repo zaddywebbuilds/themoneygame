@@ -35,14 +35,14 @@ export function Hero() {
           <a className="text-link hero-explore" href="#curriculum" data-reveal style={{ ['--d' as string]: '620ms' }}>
             Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
           </a>
+          <div className="hero-intro">
+            <div className="hero-intro-inner measure" data-reveal>
+              <Paras items={c.intro} />
+            </div>
+          </div>
         </div>
         <div className="hero-visual" data-reveal style={{ ['--d' as string]: '200ms' }}>
           <HeroVideo />
-        </div>
-      </div>
-      <div className="wrap hero-intro">
-        <div className="hero-intro-inner measure" data-reveal>
-          <Paras items={c.intro} />
         </div>
       </div>
     </header>
@@ -277,10 +277,10 @@ export function Discovery() {
   return (
     <section className="section light discovery" aria-labelledby="discovery-title">
       <div className="wrap discovery-inner">
-        <Eyebrow>{c.eyebrow}</Eyebrow>
-        <Headline id="discovery-title" lines={c.headline} className="h1" />
         <div className="discovery-grid">
           <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="discovery-title" lines={c.headline} className="h1" />
             <div className="discovery-body prose" data-reveal>
               <Paras items={c.body} />
             </div>

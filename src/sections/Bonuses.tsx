@@ -4,6 +4,7 @@ import { content } from '../data/content';
 import { agricultureBooks, books, wealthBooks, type Book } from '../data/bonuses';
 import { naira } from '../data/siteConfig';
 import { CTA, Eyebrow, Headline, Paras, Picture } from '../components/ui';
+import { CollectionNumbers, GalleryPlate, TenTally } from '../components/Visuals';
 
 /* 13 — The bonus library */
 export function BonusLibrary() {
@@ -119,6 +120,7 @@ function BookGallery({ list, variant }: { list: Book[]; variant: 'agriculture' |
             </button>
           </li>
         ))}
+        <GalleryPlate titles={list.map((b) => b.title)} label={variant === 'agriculture' ? 'Bonus collection 01–05' : 'Bonus collection 06–10'} />
       </ul>
       <BookDialog book={current} onClose={() => setCurrent(null)} dialogRef={ref} />
     </>
@@ -131,8 +133,13 @@ export function AgricultureBooks() {
   return (
     <section className="section light books books-agri" aria-labelledby="agri-title">
       <div className="wrap">
-        <Eyebrow>Bonus collection 01–05</Eyebrow>
-        <Headline id="agri-title" lines={c.agricultureTitle} className="h1" />
+        <div className="books-head">
+          <div>
+            <Eyebrow>Bonus collection 01–05</Eyebrow>
+            <Headline id="agri-title" lines={c.agricultureTitle} className="h1" />
+          </div>
+          <CollectionNumbers from={1} />
+        </div>
         <BookGallery list={agricultureBooks} variant="agriculture" />
       </div>
     </section>
@@ -145,13 +152,17 @@ export function WealthBooks() {
   return (
     <section className="section beige books books-wealth" aria-labelledby="wealth-title">
       <div className="wrap">
-        <div className="books-wealth-head">
-          <Eyebrow>Bonus collection 06–10</Eyebrow>
-          <Headline id="wealth-title" lines={c.wealthTitle} className="h1" />
+        <div className="books-head books-head-wealth">
+          <CollectionNumbers from={6} />
+          <div className="books-wealth-head">
+            <Eyebrow>Bonus collection 06–10</Eyebrow>
+            <Headline id="wealth-title" lines={c.wealthTitle} className="h1" />
+          </div>
         </div>
         <BookGallery list={wealthBooks} variant="wealth" />
         <div className="bonus-worth">
           <div className="bonus-worth-figure" data-reveal>
+            <TenTally />
             <span className="bonus-worth-amount">{naira(50000)}</span>
             <span className="caps">Combined stated value of all ten bonus eBooks</span>
             <span className="display bonus-worth-included">Included with your founding registration.</span>

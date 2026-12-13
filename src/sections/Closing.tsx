@@ -5,7 +5,7 @@ import { faqs } from '../data/faq';
 import { futurePricing, offerComparison, valueBreakdown } from '../data/pricing';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
-import { BonusSpines, FoundingPass, VideoReel } from '../components/Visuals';
+import { BonusSpines, FoundingPass, TwoVsThirty, VideoReel } from '../components/Visuals';
 
 /* 20 — Meet the author */
 export function Author() {
@@ -140,11 +140,14 @@ export function RegisterNow() {
     <section className="section light register-now" aria-labelledby="registernow-title">
       <div className="wrap">
         <div className="rn-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="registernow-title" lines={c.headline} className="h1" />
-          <p className="display rn-sub" data-reveal>
-            {c.subheadline}
-          </p>
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="registernow-title" lines={c.headline} className="h1" />
+            <p className="display rn-sub" data-reveal>
+              {c.subheadline}
+            </p>
+          </div>
+          <TwoVsThirty />
         </div>
         <div className="rn-grid">
           <div className="prose" data-reveal>
@@ -288,6 +291,8 @@ export function Invitation() {
         </ul>
         <div className="inv-offer plate" data-reveal>
           <p className="display inv-waiting">{c.waiting}</p>
+          <div className="inv-cols">
+          <div>
           <p className="caps inv-package">{c.package}</p>
           <ul className="check-list">
             {c.plus.map((t, i) => (
@@ -297,6 +302,8 @@ export function Invitation() {
               </li>
             ))}
           </ul>
+          </div>
+          <div>
           <p className="display inv-allfor">{c.allFor}</p>
           <p className="caps inv-ways-title">{c.waysTitle}</p>
           <ol className="inv-ways">
@@ -310,6 +317,8 @@ export function Invitation() {
           <div className="cta-row">
             <CTA />
             <PriceTag />
+          </div>
+          </div>
           </div>
           <p className="serif-italic inv-welcome">{c.welcome}</p>
         </div>

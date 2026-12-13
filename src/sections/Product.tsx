@@ -5,6 +5,7 @@ import { modules } from '../data/curriculum';
 import { audience } from '../data/audience';
 import { siteConfig } from '../data/siteConfig';
 import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
+import { BrandPlate, ModuleWheel, SixtyField, TenReaders } from '../components/Visuals';
 
 /* 08 — The architecture of wealth (cinematic reveal) */
 export function Reveal() {
@@ -93,12 +94,15 @@ export function ReadWatch() {
           </div>
         </div>
         <div className="readwatch-closer" data-reveal>
-          <p className="caps">{c.equation}</p>
-          <p className="display readwatch-sixty">{c.closer}</p>
-          <div className="cta-row readwatch-cta">
-            <CTA />
-            <PriceTag />
+          <div>
+            <p className="caps">{c.equation}</p>
+            <p className="display readwatch-sixty">{c.closer}</p>
+            <div className="cta-row readwatch-cta">
+              <CTA />
+              <PriceTag />
+            </div>
           </div>
+          <SixtyField />
         </div>
       </div>
     </section>
@@ -126,8 +130,11 @@ export function Curriculum() {
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <Headline id="curriculum-title" lines={c.headline} className="h1" />
           </div>
-          <div className="prose curriculum-intro" data-reveal>
-            <Paras items={c.intro} />
+          <div className="head-aside">
+            <ModuleWheel />
+            <div className="prose curriculum-intro" data-reveal>
+              <Paras items={c.intro} />
+            </div>
           </div>
         </div>
         <div className="curriculum-grid">
@@ -233,8 +240,11 @@ export function Audience() {
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <Headline id="audience-title" lines={c.headline} className="h1" />
           </div>
-          <div className="prose audience-intro" data-reveal>
-            <Paras items={c.intro} />
+          <div className="head-aside">
+            <TenReaders />
+            <div className="prose audience-intro" data-reveal>
+              <Paras items={c.intro} />
+            </div>
           </div>
         </div>
         <div className="audience-selector" data-reveal>
@@ -315,6 +325,7 @@ export function Different() {
               <p>{p.body}</p>
             </li>
           ))}
+          {c.principles.length % 2 === 1 && <BrandPlate />}
         </ol>
         <div className="not-promise plate" data-reveal>
           <h3 className="display h2">{c.notPromiseTitle}</h3>
