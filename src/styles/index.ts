@@ -14,3 +14,4 @@ import '@fontsource-variable/manrope/index.css';
 import './base.css';
 import './ui.css';
 import './sections.css';
+import './visuals.css';

@@ -121,9 +121,11 @@ export function Curriculum() {
   return (
     <section className="section charcoal curriculum" id="curriculum" aria-labelledby="curriculum-title">
       <div className="wrap">
-        <div className="curriculum-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="curriculum-title" lines={c.headline} className="h1" />
+        <div className="curriculum-head head-split">
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="curriculum-title" lines={c.headline} className="h1" />
+          </div>
           <div className="prose curriculum-intro" data-reveal>
             <Paras items={c.intro} />
           </div>
@@ -226,9 +228,11 @@ export function Audience() {
   return (
     <section className="section light audience" aria-labelledby="audience-title">
       <div className="wrap">
-        <div className="audience-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="audience-title" lines={c.headline} className="h1" />
+        <div className="audience-head head-split">
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="audience-title" lines={c.headline} className="h1" />
+          </div>
           <div className="prose audience-intro" data-reveal>
             <Paras items={c.intro} />
           </div>
@@ -287,16 +291,18 @@ export function Different() {
   return (
     <section className="section burgundy ambient different" aria-labelledby="different-title">
       <div className="wrap">
-        <div className="different-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="different-title" lines={c.headline} className="h2 different-title" />
-        </div>
-        <div className="different-intro prose" data-reveal>
-          {c.intro.map((t, i) => (
-            <p key={i} className={t === 'Why?' ? 'different-why display' : undefined}>
-              {t}
-            </p>
-          ))}
+        <div className="head-split different-top">
+          <div className="different-head">
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="different-title" lines={c.headline} className="h2 different-title" />
+          </div>
+          <div className="different-intro prose" data-reveal>
+            {c.intro.map((t, i) => (
+              <p key={i} className={t === 'Why?' ? 'different-why display' : undefined}>
+                {t}
+              </p>
+            ))}
+          </div>
         </div>
         <p className="caps different-lead" data-reveal>
           {c.principlesIntro}

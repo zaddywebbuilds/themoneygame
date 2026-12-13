@@ -72,9 +72,6 @@ function BookDialog({ book, onClose, dialogRef }: { book: Book | null; onClose: 
       </button>
       {book && (
         <div className="modal-body book-modal-body">
-          <div className="book-modal-media">
-            <Picture name={`books/${book.slug}-devices`} alt={`${book.title} as an eBook on a tablet, a phone and in print.`} sizes="(min-width: 900px) 460px, 90vw" />
-          </div>
           <div className="book-modal-copy">
             <p className="eyebrow">Bonus eBook {book.number}</p>
             <h3 id="book-modal-title" className="display h2">
@@ -108,7 +105,7 @@ function BookGallery({ list, variant }: { list: Book[]; variant: 'agriculture' |
           <li className="gallery-item" key={b.slug} data-reveal style={{ ['--d' as string]: `${(i % 3) * 90}ms` }}>
             <button type="button" className="gallery-btn" onClick={() => openBook(b)} aria-haspopup="dialog">
               <span className="gallery-cover">
-                <Picture name={`books/${b.slug}-book`} alt={`Cover of ${b.title}`} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" />
+                <Picture name={`books/${b.slug}-devices`} alt={`${b.title}, shown on a tablet and a phone beside the book.`} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" />
               </span>
               <span className="gallery-num caps">Bonus {b.number}</span>
               <span className="gallery-title">{b.title}</span>
@@ -118,7 +115,7 @@ function BookGallery({ list, variant }: { list: Book[]; variant: 'agriculture' |
               <span>{naira(b.value)}</span> stated value · Included as a founding bonus
             </p>
             <button type="button" className="text-link gallery-more" onClick={() => openBook(b)} aria-haspopup="dialog">
-              View the eBook editions
+              Read about this eBook
             </button>
           </li>
         ))}

@@ -3,9 +3,9 @@ import { ArrowUp, Check } from 'lucide-react';
 import { content } from '../data/content';
 import { faqs } from '../data/faq';
 import { futurePricing, offerComparison, valueBreakdown } from '../data/pricing';
-import { books } from '../data/bonuses';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
+import { BonusSpines, FoundingPass, VideoReel } from '../components/Visuals';
 
 /* 20 — Meet the author */
 export function Author() {
@@ -13,9 +13,14 @@ export function Author() {
   return (
     <section className="section light author" aria-labelledby="author-title">
       <div className="wrap split split-media-left author-grid">
-        <figure className="split-media frame author-portrait" data-reveal="image">
-          <Picture name="author/dan-arubasa-1" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 36vw, 90vw" />
-        </figure>
+        <div className="split-media author-media">
+          <figure className="frame author-portrait" data-reveal="image">
+            <Picture name="author/dan-arubasa-1" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 36vw, 90vw" />
+          </figure>
+          <figure className="author-inset" data-reveal="image">
+            <Picture name="author/dan-arubasa-3" alt="Dan Arubasa." sizes="(min-width: 960px) 14vw, 38vw" />
+          </figure>
+        </div>
         <div className="split-copy">
           <Eyebrow>{c.eyebrow}</Eyebrow>
           <Headline id="author-title" lines={c.headline} className="h1" />
@@ -53,21 +58,16 @@ export function CompletePackage() {
           </p>
         </div>
         <div className="bundle-stage" data-reveal="fade" aria-hidden="true">
-          <div className="bundle-books">
-            {books.map((b, i) => (
-              <div className="bundle-bonus" key={b.slug} style={{ ['--k' as string]: i }}>
-                <Picture name={`books/${b.slug}-book`} alt="" sizes="12vw" />
-              </div>
-            ))}
+          <div className="bundle-hero">
+            <Picture name="products/book-cutout" alt="" className="bundle-book" sizes="(min-width: 960px) 30vw, 70vw" />
           </div>
-          <div className="bundle-main">
-            <Picture name="products/tablet-cutout" alt="" className="bundle-tablet" sizes="(min-width: 960px) 22vw, 36vw" />
-            <Picture name="products/book-cutout" alt="" className="bundle-book" sizes="(min-width: 960px) 28vw, 48vw" />
-            <Picture name="products/phone-cutout" alt="" className="bundle-phone" sizes="(min-width: 960px) 12vw, 20vw" />
+          <div className="bundle-side">
+            <BonusSpines />
+            <VideoReel />
           </div>
         </div>
         <p className="sr-only">
-          The package shown: THE MONEY GAME book, its tablet and phone editions, and the ten bonus eBooks.
+          The package shown: THE MONEY GAME book, the ten bonus eBooks and the thirty explainer videos.
         </p>
         <div className="complete-grid">
           <div className="complete-lists">
@@ -275,7 +275,7 @@ export function Invitation() {
             </div>
           </div>
           <figure className="inv-media frame" data-reveal="image">
-            <Picture name="images/family-savings" alt="A mother teaching her daughter to save." sizes="(min-width: 960px) 34vw, 90vw" />
+            <Picture name="author/dan-arubasa-2" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 34vw, 90vw" />
           </figure>
         </div>
         <Headline lines={c.emphasis} as="p" className="statement inv-emphasis" />
@@ -377,7 +377,7 @@ export function FinalCTA() {
     <section className="section dark ambient grain final" aria-labelledby="final-title">
       <div className="wrap final-grid">
         <div className="final-media" data-reveal="image">
-          <Picture name="products/bundle-cutout" alt="THE MONEY GAME book with its tablet and phone editions." sizes="(min-width: 960px) 46vw, 92vw" />
+          <FoundingPass />
         </div>
         <div className="final-copy">
           <Headline id="final-title" lines={c.headline} className="h-hero" />

@@ -3,6 +3,7 @@ import { content } from '../data/content';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { HeroVideo } from '../components/HeroVideo';
+import { ChapterBoard, SevenRing, ThirtyWall, TwoPaths } from '../components/Visuals';
 
 /* 01 — Hero */
 export function Hero() {
@@ -75,12 +76,17 @@ export function OfferStrip() {
             <Paras items={c.introducing} />
           </div>
         </div>
-        <p className="offer-banner display" data-reveal>
-          {c.banner}
-        </p>
-        <p className="offer-closer caps" data-reveal>
-          {c.closer}
-        </p>
+        <div className="offer-journey">
+          <div>
+            <p className="offer-banner display" data-reveal>
+              {c.banner}
+            </p>
+            <p className="offer-closer caps" data-reveal>
+              {c.closer}
+            </p>
+          </div>
+          <ChapterBoard />
+        </div>
       </div>
     </section>
   );
@@ -154,11 +160,14 @@ export function Comparison() {
         </p>
       </div>
       <div className="compare-statement dark ambient">
-        <div className="wrap">
-          <Headline lines={c.statement} as="p" className="statement" />
-          <div className="compare-support prose" data-reveal>
-            <Paras items={c.support} />
+        <div className="wrap compare-statement-grid">
+          <div>
+            <Headline lines={c.statement} as="p" className="statement" />
+            <div className="compare-support prose" data-reveal>
+              <Paras items={c.support} />
+            </div>
           </div>
+          <TwoPaths />
         </div>
       </div>
     </section>
@@ -171,13 +180,15 @@ export function Consequences() {
   return (
     <section className="section burgundy-fade consequences" aria-labelledby="consequences-title">
       <div className="wrap">
-        <div className="conseq-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="consequences-title" lines={c.headline} className="h1" />
-        </div>
-        <div className="conseq-story prose" data-reveal>
-          <Paras items={c.story.slice(0, 4)} />
-          <p className="conseq-difference display">{c.story[4]}</p>
+        <div className="head-split conseq-top">
+          <div className="conseq-head">
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="consequences-title" lines={c.headline} className="h1" />
+          </div>
+          <div className="conseq-story prose" data-reveal>
+            <Paras items={c.story.slice(0, 4)} />
+            <p className="conseq-difference display">{c.story[4]}</p>
+          </div>
         </div>
         <div className="journeys" role="group" aria-label="Two illustrative journeys">
           {[c.journeyA, c.journeyB].map((j, ji) => (
@@ -225,6 +236,7 @@ export function SevenConsequences() {
               <h2 id="seven-title" className="display h2" data-reveal>
                 {c.sevenIntro}
               </h2>
+              <SevenRing />
             </div>
           </div>
           <ol className="seven-list">
@@ -264,20 +276,25 @@ export function Discovery() {
   const c = content.discovery;
   return (
     <section className="section light discovery" aria-labelledby="discovery-title">
-      <div className="wrap wrap-narrow discovery-inner">
+      <div className="wrap discovery-inner">
         <Eyebrow>{c.eyebrow}</Eyebrow>
         <Headline id="discovery-title" lines={c.headline} className="h1" />
-        <div className="discovery-body prose" data-reveal>
-          <Paras items={c.body} />
+        <div className="discovery-grid">
+          <div>
+            <div className="discovery-body prose" data-reveal>
+              <Paras items={c.body} />
+            </div>
+            <ul className="discovery-nots" data-reveal>
+              {c.nots.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+            <p className="discovery-just lede" data-reveal>
+              {c.just}
+            </p>
+          </div>
+          <ThirtyWall />
         </div>
-        <ul className="discovery-nots" data-reveal>
-          {c.nots.map((n, i) => (
-            <li key={i}>{n}</li>
-          ))}
-        </ul>
-        <p className="discovery-just lede" data-reveal>
-          {c.just}
-        </p>
         <div className="discovery-closer">
           <span className="rule-gold discovery-rule" aria-hidden="true" />
           <Headline lines={c.closer} as="p" className="h1 discovery-closer-text" />

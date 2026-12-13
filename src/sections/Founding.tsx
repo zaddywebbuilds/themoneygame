@@ -5,6 +5,7 @@ import { commissionExamples } from '../data/pricing';
 import map from '../data/africaMap.json';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag } from '../components/ui';
+import { CityGrid, HundredGrid, LeaderSeal } from '../components/Visuals';
 
 /* 16 — The founding-participant opportunity */
 export function Founding() {
@@ -12,9 +13,11 @@ export function Founding() {
   return (
     <section className="section dark ambient grain founding" aria-labelledby="founding-title">
       <div className="wrap">
-        <div className="founding-head">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <Headline id="founding-title" lines={c.headline} className="h1" />
+        <div className="founding-head head-split">
+          <div>
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <Headline id="founding-title" lines={c.headline} className="h1" />
+          </div>
           <p className="lede founding-intro" data-reveal>
             {c.intro}
           </p>
@@ -23,9 +26,12 @@ export function Founding() {
           {[c.one, c.two].map((o, i) => (
             <article className="opp" key={i} data-reveal style={{ ['--d' as string]: `${i * 150}ms` }}>
               <p className="caps opp-label">{o.label}</p>
-              <p className="opp-num" aria-hidden="true">
-                {i === 0 ? '100' : '100 × 100'}
-              </p>
+              <div className="opp-top">
+                <p className="opp-num" aria-hidden="true">
+                  {i === 0 ? '100' : '100 × 100'}
+                </p>
+                {i === 0 ? <HundredGrid /> : <CityGrid />}
+              </div>
               <h3 className="h3 opp-title">{o.title}</h3>
               <div className="prose">
                 <Paras items={o.body} />
@@ -141,6 +147,9 @@ export function LearnLeadEarn() {
           <div className="lle-word" aria-hidden="true">
             Lead
           </div>
+          <div className="lle-media lle-seal">
+            <LeaderSeal />
+          </div>
           <div className="lle-copy" data-reveal>
             <p className="caps lle-kicker">
               Experience 02 · {c.lead.kicker}
@@ -204,7 +213,7 @@ export function Calculator() {
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / 420);
+      const p = Math.min(1, Math.max(0, (t - start) / 420));
       const v = Math.round(from + (commission - from) * (1 - Math.pow(1 - p, 3)));
       shownRef.current = v;
       setShown(v);

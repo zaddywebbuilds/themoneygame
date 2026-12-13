@@ -222,9 +222,10 @@ export function CountUp({ value, format = (n: number) => n.toLocaleString('en-NG
       (entries) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
-        const start = performance.now();
+        let start = -1;
         const tick = (t: number) => {
-          const p = Math.min(1, (t - start) / duration);
+          if (start < 0) start = t;
+          const p = Math.min(1, Math.max(0, (t - start) / duration));
           const eased = 1 - Math.pow(1 - p, 3);
           setShown(Math.round(value * eased));
           if (p < 1) raf = requestAnimationFrame(tick);

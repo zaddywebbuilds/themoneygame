@@ -471,6 +471,8 @@
 .lle-fifty { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 14px; color: var(--gold-light); font-size: var(--fs-h3); font-style: italic; }
 .lle-fifty-num { font-size: clamp(4.5rem, 3rem + 6vw, 8.5rem); line-height: 0.85; font-style: normal; letter-spacing: -0.04em; color: var(--gold); }
 .lle-earn + .lle-row { border-top: 0; }
+/* The dark Earn row ends the section, so no cream band is left below it. */
+.section.lle { padding-bottom: 0; }
 
 /* ---------- 19 Calculator ---------- */
 .calc-head .h1 { max-width: 20ch; }
