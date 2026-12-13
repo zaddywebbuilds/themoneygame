@@ -6,6 +6,7 @@ import { BookOpen, Play, User } from 'lucide-react';
 import { modules } from '../data/curriculum';
 import { books } from '../data/bonuses';
 import { naira, siteConfig } from '../data/siteConfig';
+import africaMap from '../data/africaMap.json';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -393,16 +394,65 @@ export function TenTally() {
   );
 }
 
-/* "Two distinct participation windows": two lit arches, one for each opportunity. */
+/* "Two distinct participation windows": two lit 3D portals on one gold plinth (one fee). */
 export function TwoWindows() {
+  const pts = (africaMap.points as number[][]);
+  const portals = [
+    {
+      kicker: 'Opportunity 01',
+      big: 'First 100',
+      sub: 'Across Africa, from any country',
+      art: (
+        <svg className="wn-art" viewBox={`0 ${africaMap.y} ${africaMap.width} ${africaMap.height}`} focusable="false">
+          {(africaMap.pairs as number[][]).map(([a, b], k) => (
+            <line key={k} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} />
+          ))}
+          {pts.map(([x, y], k) => (
+            <circle key={k} cx={x} cy={y} r={k % 5 === 0 ? 9 : 6} />
+          ))}
+        </svg>
+      ),
+    },
+    {
+      kicker: 'Opportunity 02',
+      big: '100 × 100',
+      sub: 'First 100 in each of 100 cities',
+      art: (
+        <svg className="wn-art wn-city" viewBox="0 0 200 120" focusable="false">
+          {[
+            [6, 62, 22], [30, 38, 20], [52, 70, 18], [72, 22, 24], [98, 50, 18], [118, 8, 22], [142, 44, 20], [164, 66, 16], [182, 30, 14],
+          ].map(([x, y, w], k) => (
+            <g key={k}>
+              <rect className="wn-bldg" x={x} y={y} width={w} height={120 - y} />
+              {Array.from({ length: Math.floor((112 - y) / 12) }).map((_, r) =>
+                [0, 1].map((c) => (
+                  <rect key={`${r}-${c}`} className={(r + c + k) % 3 === 0 ? 'wn-win off' : 'wn-win'} x={x + 4 + c * (w / 2 - 2)} y={y + 6 + r * 12} width={w / 2 - 6} height={5} />
+                )),
+              )}
+            </g>
+          ))}
+        </svg>
+      ),
+    },
+  ];
   return (
     <div className="two-windows" aria-hidden="true">
-      {['Opportunity 1', 'Opportunity 2'].map((l, i) => (
-        <span key={l} className={`wn-arch wn-arch-${i}`} data-reveal style={{ ['--d' as string]: `${i * 160}ms` }}>
-          <span className="wn-light" />
-          <span className="wn-label caps">{l}</span>
-        </span>
-      ))}
+      <div className="wn-stage">
+        {portals.map((p, i) => (
+          <span key={p.kicker} className={`wn-arch wn-arch-${i}`} data-reveal style={{ ['--d' as string]: `${i * 160}ms` }}>
+            <span className="wn-light" />
+            <span className="wn-kicker caps">{p.kicker}</span>
+            {p.art}
+            <span className="wn-big">{p.big}</span>
+            <span className="wn-sub">{p.sub}</span>
+          </span>
+        ))}
+        <span className="wn-and">&amp;</span>
+      </div>
+      <div className="wn-plinth" data-reveal style={{ ['--d' as string]: '320ms' }}>
+        <span className="caps">Two separate opportunities</span>
+        <strong>One registration fee: {naira(siteConfig.registrationPrice)}</strong>
+      </div>
     </div>
   );
 }
