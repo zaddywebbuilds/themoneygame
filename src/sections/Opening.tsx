@@ -3,7 +3,7 @@ import { content } from '../data/content';
 import { naira, siteConfig } from '../data/siteConfig';
 import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { HeroVideo } from '../components/HeroVideo';
-import { ChapterBoard, SevenRing, ThirtyWall, TwoPaths } from '../components/Visuals';
+import { Book3D, ChapterBoard, SevenRing, ThirtyWall, TwoPaths } from '../components/Visuals';
 
 /* 01 — Hero */
 export function Hero() {
@@ -84,6 +84,7 @@ export function OfferStrip() {
             <p className="offer-closer caps" data-reveal>
               {c.closer}
             </p>
+            <Book3D className="offer-book" />
           </div>
           <ChapterBoard />
         </div>
@@ -98,8 +99,8 @@ export function Gap() {
   return (
     <section className="section light gap" aria-labelledby="gap-title">
       <div className="wrap split split-media-left">
-        <figure className="split-media frame" data-reveal="image">
-          <Picture name="images/payday" alt="A man at his dining table at night, looking at his phone among unpaid bills." sizes="(min-width: 960px) 44vw, 100vw" />
+        <figure className="split-media frame depth-img" data-reveal="image" data-depth="0.07">
+          <span className="depth-clip"><Picture name="images/payday" alt="A man at his dining table at night, looking at his phone among unpaid bills." sizes="(min-width: 960px) 44vw, 100vw" /></span>
         </figure>
         <div className="split-copy">
           <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -262,8 +263,8 @@ export function SevenConsequences() {
               <Paras items={c.legacyBody} />
             </div>
           </div>
-          <figure className="split-media frame left" data-reveal="image">
-            <Picture name="images/family-savings" alt="A mother and her daughter counting coins into a savings jar at home." sizes="(min-width: 960px) 44vw, 100vw" />
+          <figure className="split-media frame left depth-img" data-reveal="image" data-depth="0.07">
+            <span className="depth-clip"><Picture name="images/family-savings" alt="A mother and her daughter counting coins into a savings jar at home." sizes="(min-width: 960px) 44vw, 100vw" /></span>
           </figure>
         </div>
       </section>

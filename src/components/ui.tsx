@@ -253,7 +253,8 @@ export function useRevealObserver() {
     const root = document.documentElement;
     (window as unknown as { __mgReady?: boolean }).__mgReady = true;
     const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-hl]'));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    const showAll = new URLSearchParams(window.location.search).has('reveal');
+    if (showAll || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       targets.forEach((t) => t.classList.add('is-in'));
       return;
     }
@@ -266,10 +267,88 @@ export function useRevealObserver() {
           }
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      { rootMargin: '0px 0px 6% 0px', threshold: 0.04 },
     );
     targets.forEach((t) => io.observe(t));
     root.classList.add('reveal-ready');
     return () => io.disconnect();
+  }, []);
+}
+
+/* ---------- Depth: pointer tilt on [data-tilt], scroll parallax on [data-depth] ----------
+   Pointer tilt runs only with a mouse or trackpad. Parallax is lighter on phones.
+   Both stay off when the visitor asks for reduced motion. */
+export function useDepth() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cleanups: Array<() => void> = [];
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+        const max = Number(el.dataset.tilt) || 8;
+        let raf = 0;
+        const move = (e: PointerEvent) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            el.style.setProperty('--ry', `${(x * max * 2).toFixed(2)}deg`);
+            el.style.setProperty('--rx', `${(-y * max * 2).toFixed(2)}deg`);
+            el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
+            el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
+          });
+        };
+        const enter = () => el.classList.add('is-tilting');
+        const leave = () => {
+          cancelAnimationFrame(raf);
+          el.classList.remove('is-tilting');
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+        };
+        el.addEventListener('pointerenter', enter);
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerleave', leave);
+        cleanups.push(() => {
+          el.removeEventListener('pointerenter', enter);
+          el.removeEventListener('pointermove', move);
+          el.removeEventListener('pointerleave', leave);
+        });
+      });
+    }
+
+    const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-depth]'));
+    if (layers.length && 'IntersectionObserver' in window) {
+      const small = window.matchMedia('(max-width: 759px)').matches;
+      const visible = new Set<HTMLElement>();
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const vh = window.innerHeight;
+        visible.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const k = (Number(el.dataset.depth) || 0.12) * (small ? 0.5 : 1);
+          const off = (r.top + r.height / 2 - vh / 2) * -k;
+          el.style.setProperty('--py', `${off.toFixed(1)}px`);
+        });
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target as HTMLElement) : visible.delete(e.target as HTMLElement)));
+        onScroll();
+      });
+      layers.forEach((l) => io.observe(l));
+      window.addEventListener('scroll', onScroll, { passive: true });
+      cleanups.push(() => {
+        io.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      });
+    }
+    return () => cleanups.forEach((c) => c());
   }, []);
 }

@@ -20,7 +20,7 @@ export function Reveal() {
           The architecture of wealth
         </h2>
         <div className="reveal-grid">
-          <div className="reveal-media" data-reveal="image">
+          <div className="reveal-media tilt-glare" data-reveal="image" data-tilt="6">
             {siteConfig.revealVideoUrl ? (
               <video
                 className="reveal-video"
@@ -71,7 +71,7 @@ export function ReadWatch() {
           </p>
         </div>
         <div className="readwatch-grid">
-          <figure className="readwatch-media" data-reveal="image">
+          <figure className="readwatch-media" data-reveal="image" data-tilt="8">
             <Picture name="products/bundle" alt="THE MONEY GAME as a printed book, on a tablet and on a phone." sizes="(min-width: 960px) 52vw, 100vw" />
           </figure>
           <div className="readwatch-copy">

@@ -105,7 +105,7 @@ function BookGallery({ list, variant }: { list: Book[]; variant: 'agriculture' |
         {list.map((b, i) => (
           <li className="gallery-item" key={b.slug} data-reveal style={{ ['--d' as string]: `${(i % 3) * 90}ms` }}>
             <button type="button" className="gallery-btn" onClick={() => openBook(b)} aria-haspopup="dialog">
-              <span className="gallery-cover">
+              <span className="gallery-cover tilt-glare" data-tilt="10">
                 <Picture name={`books/${b.slug}-devices`} alt={`${b.title}, shown on a tablet and a phone beside the book.`} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" />
               </span>
               <span className="gallery-num caps">Bonus {b.number}</span>

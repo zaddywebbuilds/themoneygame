@@ -4,14 +4,19 @@
    ========================================================= */
 
 /* ---------- Spacing ---------- */
-:root { --pad-y: clamp(56px, 2.5rem + 5.5vw, 136px); }
+:root { --pad-y: clamp(40px, 1.1rem + 3vw, 84px); }
 @media (max-width: 640px) {
-  :root { --pad-y: 56px; }
-  .discovery { padding-bottom: var(--pad-y); }
-  .discovery-closer { margin-top: 56px; }
-  .inv-emphasis { margin-top: 56px; }
-  .final-closer { margin-top: 56px; }
-  .lle-row { padding-block: 44px; }
+  :root { --pad-y: 40px; }
+  .lle-row { padding-block: 28px; }
+}
+.discovery { padding-bottom: var(--pad-y); }
+.compare-statement { margin-top: calc(var(--pad-y) * 0.6); padding-block: calc(var(--pad-y) * 0.8); }
+.hero { padding-bottom: clamp(32px, 4vw, 64px); }
+/* Two sections on the same background run on with a gold hairline, not a double gap. */
+.offer-strip + .section.light, .section.light + .section.light, .section.dark + .section.dark {
+  padding-top: calc(var(--pad-y) * 0.7);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent 6%, rgba(143, 107, 39, 0.4) 50%, transparent 94%) 1;
 }
 
 /* Split layouts: copy and picture start together; the picture stays in view while the copy scrolls. */
@@ -39,7 +44,7 @@
 .founding-head.head-split { max-width: none; }
 
 /* ---------- Offer strip: the closing banner beside a board of the 30 chapters ---------- */
-.offer-journey { display: grid; gap: clamp(32px, 4vw, 64px); align-items: center; margin-top: clamp(40px, 5vw, 72px); }
+.offer-journey { display: grid; gap: clamp(32px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 3vw, 43px); }
 .offer-journey .offer-banner { margin-top: 0; }
 @media (min-width: 960px) { .offer-journey { grid-template-columns: 1fr 1fr; } }
 
@@ -63,7 +68,7 @@
 @media (max-width: 420px) { .cb-icons { display: none; } .cb-tile { justify-content: center; align-items: center; } }
 
 /* ---------- Comparison: tighter bridge, statement beside the two paths ---------- */
-.compare-bridge { max-width: 60ch; margin-inline: auto; text-align: center; margin-top: clamp(40px, 5vw, 64px); }
+.compare-bridge { max-width: 60ch; margin-inline: auto; text-align: center; margin-top: clamp(24px, 3vw, 38px); }
 .compare-statement-grid { display: grid; gap: clamp(32px, 4vw, 64px); align-items: center; }
 @media (min-width: 960px) { .compare-statement-grid { grid-template-columns: 1.05fr 0.95fr; } }
 
@@ -89,7 +94,7 @@
 .conseq-top .conseq-story { max-width: 60ch; }
 
 /* ---------- Seven consequences: a ring of seven ---------- */
-.seven-ring { width: min(300px, 70%); margin-top: clamp(28px, 3vw, 44px); }
+.seven-ring { width: min(300px, 70%); margin-top: clamp(17px, 1.8vw, 26px); }
 .seven-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sr-track { fill: none; stroke: rgba(213, 179, 107, 0.4); stroke-width: 1; }
 .sr-inner { fill: rgba(54, 11, 19, 0.45); stroke: rgba(213, 179, 107, 0.14); stroke-width: 1; }
@@ -104,7 +109,7 @@
 .discovery-grid { display: grid; gap: clamp(36px, 5vw, 80px); align-items: start; }
 @media (min-width: 960px) {
   .discovery-grid { grid-template-columns: 1.1fr 0.9fr; }
-  .thirty-wall { position: sticky; top: 10vh; margin-top: clamp(32px, 4vw, 48px); }
+  .thirty-wall { position: sticky; top: 10vh; margin-top: clamp(19px, 2.4vw, 29px); }
 }
 .thirty-wall { position: relative; background: var(--burgundy); color: var(--white); padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.6vw, 34px) 0; border: 1px solid rgba(213, 179, 107, 0.35); }
 .thirty-wall::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(213, 179, 107, 0.14); pointer-events: none; z-index: 1; }
@@ -153,7 +158,7 @@
 .book-modal-body { grid-template-columns: 1fr !important; max-width: 680px; }
 
 /* ---------- Author: main portrait with a second photograph inset ---------- */
-.author-media { position: relative; max-width: 480px; padding-bottom: clamp(48px, 7vw, 90px); }
+.author-media { position: relative; max-width: 480px; padding-bottom: clamp(29px, 4.2vw, 54px); }
 .author-media .author-portrait { max-width: none; width: 86%; }
 .author-inset { position: absolute; right: 0; bottom: 0; width: 42%; margin: 0; padding: 8px; background: var(--ivory); border: 1px solid rgba(143, 107, 39, 0.45); box-shadow: 0 24px 50px -24px rgba(36, 27, 24, 0.6); }
 .author-inset img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
@@ -361,7 +366,7 @@
 @media (max-width: 959px) { .two-windows { max-width: 360px; } }
 
 /* Founding close and the network statement: less dead space, centred statement. */
-.founding { padding-bottom: clamp(48px, 1.5rem + 4vw, 96px); }
+.founding { padding-bottom: clamp(29px, 0.9rem + 2.4vw, 58px); }
 .network-statement { text-align: center; }
 .network-statement .statement, .network-closer { margin-inline: auto; }
 .network-statement .statement { max-width: 26ch; }
@@ -395,9 +400,9 @@
   .calc-head .calc-facts { grid-template-columns: 1fr; margin: 0 0 6px; border-bottom: 0; }
   .calc-head .calc-facts > div { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-dark); border-left: 0; padding-left: 0; }
   .calc-head .calc-facts dd { font-size: 1.9rem; }
-  .calc-head + .calc { margin-top: clamp(36px, 4vw, 56px); }
+  .calc-head + .calc { margin-top: clamp(22px, 2.4vw, 34px); }
 }
-.calc-examples { display: grid; gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); }
+.calc-examples { display: grid; gap: clamp(28px, 4vw, 64px); margin-top: clamp(22px, 2.4vw, 34px); }
 .calc-examples .calc-table { margin-top: 0; max-width: none; }
 @media (min-width: 960px) { .calc-examples { grid-template-columns: 1fr 1fr; align-items: stretch; } }
 .calc-bars { display: flex; align-items: flex-end; gap: clamp(10px, 1.6vw, 22px); min-height: 280px; padding-top: 8px; border-bottom: 1px solid var(--line-dark); }
@@ -440,12 +445,12 @@
 @media (min-width: 960px) { .rn-grid > :last-child { position: sticky; top: 10vh; } }
 
 /* Register-now close: centred under the two columns. */
-.rn-close { margin-inline: auto; text-align: center; margin-top: clamp(40px, 5vw, 80px); }
+.rn-close { margin-inline: auto; text-align: center; margin-top: clamp(24px, 3vw, 48px); }
 .rn-close .rn-decision, .rn-close .rn-closer { margin-inline: auto; }
 .rn-close .cta-row { justify-content: center; }
 
 /* Final invitation: tighter run-in to the statement; the offer plate split into two columns. */
-.inv-emphasis { margin-top: clamp(44px, 5vw, 80px); }
+.inv-emphasis { margin-top: clamp(26px, 3vw, 48px); }
 @media (min-width: 960px) {
   .inv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 80px); align-items: start; }
   .inv-cols .inv-allfor { margin-top: 0; }
@@ -454,8 +459,8 @@
 }
 
 /* Final slogan band: less dead space above and below the one line. */
-.final-closer { margin-top: clamp(40px, 5vw, 72px); padding-top: 28px; }
-section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
+.final-closer { margin-top: clamp(24px, 3vw, 43px); padding-top: 28px; }
+section.final-cta, section.final { padding-bottom: clamp(22px, 2.4vw, 38px); }
 
 /* Clip instead of hide, so sticky media inside these sections follows the copy. */
 .hero, .network, .lle { overflow: clip; }
@@ -484,7 +489,7 @@ section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
 }
 .faq-mark { display: none; }
 @media (min-width: 900px) {
-  .faq-mark { display: flex; align-items: center; gap: 28px; margin-top: clamp(32px, 4vw, 56px); }
+  .faq-mark { display: flex; align-items: center; gap: 28px; margin-top: clamp(19px, 2.4vw, 34px); }
   .faq-mark-q { font-family: var(--serif); font-style: italic; font-size: clamp(7rem, 5rem + 6vw, 11rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px rgba(143, 107, 39, 0.55); }
   .faq-mark-grid { display: grid; grid-template-columns: repeat(4, 34px); gap: 6px; }
   .faq-mark-grid span { height: 34px; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; color: #8f6b27; border: 1px solid rgba(143, 107, 39, 0.3); }

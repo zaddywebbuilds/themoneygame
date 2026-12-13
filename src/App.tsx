@@ -1,4 +1,4 @@
-import { RegisterProvider, useRevealObserver } from './components/ui';
+import { RegisterProvider, useDepth, useRevealObserver } from './components/ui';
 import { Comparison, Consequences, Discovery, Gap, Hero, OfferStrip, SevenConsequences } from './sections/Opening';
 import { Audience, Curriculum, Different, ReadWatch, Reveal } from './sections/Product';
 import { AgricultureBooks, BonusLibrary, WealthBooks } from './sections/Bonuses';
@@ -7,6 +7,7 @@ import { Author, CompletePackage, Faq, FinalCTA, Footer, Invitation, RegisterNow
 
 export default function App() {
   useRevealObserver();
+  useDepth();
   return (
     <RegisterProvider>
       <a className="skip-link" href="#main">

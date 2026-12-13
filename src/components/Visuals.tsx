@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /* 30 chapters, each with its explainer video: a board of thirty tiles. */
 export function ChapterBoard() {
   return (
-    <div className="chapter-board" data-reveal aria-hidden="true">
+    <div className="chapter-board tilt-glare" data-reveal data-tilt="6" aria-hidden="true">
       <div className="chapter-board-grid">
         {Array.from({ length: 30 }, (_, i) => (
           <span className="cb-tile" key={i} style={{ ['--i' as string]: i }}>
@@ -224,7 +224,7 @@ export function VideoReel() {
 /* The founding pass: what one registration holds, as a ticket. */
 export function FoundingPass() {
   return (
-    <div className="founding-pass" aria-hidden="true">
+    <div className="founding-pass tilt-glare" data-tilt="9" aria-hidden="true">
       <div className="fp-inner">
         <div className="fp-top">
           <span className="fp-brand">The Money Game</span>
@@ -448,6 +448,36 @@ export function TwoVsThirty() {
           </span>
         </div>
       ))}
+    </div>
+  );
+}
+
+/* THE MONEY GAME as a real 3D book: a designed cover, spine, page block and back, drawn in CSS. */
+export function Book3D({ className = '' }: { className?: string }) {
+  return (
+    <div className={`book3d ${className}`} aria-hidden="true">
+      <div className="b3" data-tilt="14">
+        <div className="b3-face b3-front">
+          <span className="b3-eyebrow">30 Chapters · 30 Explainer Videos</span>
+          <span className="b3-title">
+            The
+            <br />
+            Money
+            <br />
+            Game
+          </span>
+          <span className="b3-rule" />
+          <span className="b3-author">Dan Arubasa</span>
+        </div>
+        <div className="b3-face b3-back" />
+        <div className="b3-face b3-spine">
+          <span>The Money Game</span>
+        </div>
+        <div className="b3-face b3-pages" />
+        <div className="b3-face b3-top" />
+        <div className="b3-face b3-bottom" />
+      </div>
+      <span className="b3-shadow" />
     </div>
   );
 }

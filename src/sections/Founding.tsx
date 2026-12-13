@@ -139,7 +139,7 @@ export function LearnLeadEarn() {
           <div className="lle-word" aria-hidden="true">
             Learn
           </div>
-          <div className="lle-media" data-reveal="image">
+          <div className="lle-media" data-reveal="image" data-tilt="12">
             <Picture name="products/tablet-cutout" alt="THE MONEY GAME open on a tablet." sizes="(min-width: 960px) 30vw, 70vw" />
           </div>
           <div className="lle-copy" data-reveal>
@@ -188,7 +188,7 @@ export function LearnLeadEarn() {
             <p className="small">{c.earn.terms}</p>
             <p>{c.earn.after}</p>
           </div>
-          <div className="lle-media" data-reveal="image">
+          <div className="lle-media" data-reveal="image" data-tilt="12">
             <Picture name="products/phone-cutout" alt="THE MONEY GAME on a phone." sizes="(min-width: 960px) 22vw, 50vw" />
           </div>
         </article>

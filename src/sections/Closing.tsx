@@ -14,10 +14,10 @@ export function Author() {
     <section className="section light author" aria-labelledby="author-title">
       <div className="wrap split split-media-left author-grid">
         <div className="split-media author-media">
-          <figure className="frame author-portrait" data-reveal="image">
-            <Picture name="author/dan-arubasa-1" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 36vw, 90vw" />
+          <figure className="frame author-portrait depth-img" data-reveal="image" data-depth="0.06">
+            <span className="depth-clip"><Picture name="author/dan-arubasa-1" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 36vw, 90vw" /></span>
           </figure>
-          <figure className="author-inset" data-reveal="image">
+          <figure className="author-inset tilt-glare" data-reveal="image" data-tilt="10">
             <Picture name="author/dan-arubasa-3" alt="Dan Arubasa." sizes="(min-width: 960px) 14vw, 38vw" />
           </figure>
         </div>
@@ -58,7 +58,7 @@ export function CompletePackage() {
           </p>
         </div>
         <div className="bundle-stage" data-reveal="fade" aria-hidden="true">
-          <div className="bundle-hero">
+          <div className="bundle-hero" data-tilt="10">
             <Picture name="products/book-cutout" alt="" className="bundle-book" sizes="(min-width: 960px) 30vw, 70vw" />
           </div>
           <div className="bundle-side">
@@ -277,8 +277,8 @@ export function Invitation() {
               <Paras items={c.body} />
             </div>
           </div>
-          <figure className="inv-media frame" data-reveal="image">
-            <Picture name="author/dan-arubasa-2" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 34vw, 90vw" />
+          <figure className="inv-media frame depth-img" data-reveal="image" data-depth="0.06">
+            <span className="depth-clip"><Picture name="author/dan-arubasa-2" alt="Dan Arubasa, author of THE MONEY GAME." sizes="(min-width: 960px) 34vw, 90vw" /></span>
           </figure>
         </div>
         <Headline lines={c.emphasis} as="p" className="statement inv-emphasis" />
