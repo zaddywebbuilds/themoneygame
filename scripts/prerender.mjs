@@ -11,7 +11,7 @@ if (canonical) {
   const base = canonical.replace(/\/$/, '');
   html = html
     .replace('<!--canonical-->', `<link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />`)
-    .replaceAll('content="/og-image.jpg"', `content="${base}/og-image.jpg"`);
+    .replace(/content="[^"]*og-image\.jpg"/g, `content="${base}/og-image.jpg?v=2"`);
 } else {
   const basePath = (process.env.BASE_PATH || '/themoneygame/').replace(/\/?$/, '/');
   html = html

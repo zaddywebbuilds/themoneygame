@@ -50,7 +50,7 @@ export const siteConfig = {
   revealVideoUrl: '',
 
   /** Fill in once confirmed. Left empty on purpose: nothing is invented. */
-  canonicalUrl: '',
+  canonicalUrl: 'https://zaddywebbuilds.github.io/themoneygame/',
   metaPixelId: '',
   googleAnalyticsId: '',
 
