@@ -13,3 +13,5 @@ const app = (
 if (container.hasChildNodes()) hydrateRoot(container, app);
 else createRoot(container).render(app);
 injectAnalytics();
+import { measureLayout } from './measure';
+measureLayout();
