@@ -508,3 +508,9 @@ section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
 @media (max-width: 959px) { .two-windows { margin-inline: auto; } }
 /* Photos: drop the browser's default figure indent, which pushed the invitation and author photos off-centre on phones. */
 figure { margin: 0; }
+
+/* Final section: keep the founding pass beside the headline on wide screens */
+@media (min-width: 960px) {
+  .final-grid { align-items: start; }
+  .final-media { position: sticky; top: 110px; padding-top: 24px; display: flex; justify-content: center; }
+}
