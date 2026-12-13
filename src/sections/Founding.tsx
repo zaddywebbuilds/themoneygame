@@ -1,3 +1,4 @@
+import { asset } from '../data/asset';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { content } from '../data/content';
 import { commissionExamples } from '../data/pricing';
@@ -85,7 +86,7 @@ export function Network() {
         </div>
         <figure className="network-map" data-reveal="fade">
           <div className="map-stage">
-            <img src="/assets/map/africa.svg" alt="Outline map of Africa" width={map.width} height={map.height} loading="lazy" decoding="async" />
+            <img src={asset('/assets/map/africa.svg')} alt="Outline map of Africa" width={map.width} height={map.height} loading="lazy" decoding="async" />
             <svg className="map-lines" viewBox={`0 ${map.y} ${map.width} ${map.height}`} aria-hidden="true" focusable="false">
               {pairs.map(([a, b], i) => (
                 <path key={i} d={arc(pts[a], pts[b])} pathLength={1} style={{ '--n': i } as CSSProperties} />

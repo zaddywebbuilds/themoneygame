@@ -13,7 +13,10 @@ if (canonical) {
     .replace('<!--canonical-->', `<link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />`)
     .replaceAll('content="/og-image.jpg"', `content="${base}/og-image.jpg"`);
 } else {
-  html = html.replace('<!--canonical-->', '');
+  const basePath = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
+  html = html
+    .replace('<!--canonical-->', '')
+    .replaceAll('content="/og-image.jpg"', `content="${basePath}og-image.jpg"`);
 }
 writeFileSync(new URL('index.html', dist), html);
 rmSync(new URL('../dist-ssr/', import.meta.url), { recursive: true, force: true });

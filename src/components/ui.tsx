@@ -1,3 +1,4 @@
+import { asset } from '../data/asset';
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import manifest from '../data/imageManifest.json';
@@ -87,8 +88,8 @@ export function Picture({
   const candidates = entry.widths
     .map((w) => ({ file: w, real: Math.min(w, entry.w) }))
     .filter((c) => (seen.has(c.real) ? false : (seen.add(c.real), true)));
-  const src = `/assets/${name}-${candidates[0].file}.webp`;
-  const srcSet = candidates.map((c) => `/assets/${name}-${c.file}.webp ${c.real}w`).join(', ');
+  const src = asset(`/assets/${name}-${candidates[0].file}.webp`);
+  const srcSet = candidates.map((c) => `${asset(`/assets/${name}-${c.file}.webp`)} ${c.real}w`).join(', ');
   return (
     <img
       className={className}

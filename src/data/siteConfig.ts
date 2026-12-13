@@ -1,3 +1,5 @@
+import { asset } from './asset';
+
 /**
  * Central configuration. Change values here and every section of the page follows.
  *
@@ -25,8 +27,8 @@ export const siteConfig = {
    * Product animation, shown in the hero (portrait, 448 × 640). Replace the file at this path to update it.
    * The poster is the animation's last frame, also used when motion is reduced.
    */
-  commercialVideoUrl: '/assets/videos/money-game-commercial.mp4',
-  commercialVideoPoster: '/assets/videos/money-game-commercial-poster.webp',
+  commercialVideoUrl: asset('/assets/videos/money-game-commercial.mp4'),
+  commercialVideoPoster: asset('/assets/videos/money-game-commercial-poster.webp'),
   commercialVideoWidth: 448,
   commercialVideoHeight: 640,
   commercialVideoHasAudio: true,
