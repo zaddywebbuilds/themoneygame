@@ -101,3 +101,16 @@
   .sticky-cta { font-size: 0.72rem; padding: 10px 22px; }
   .footer { padding-bottom: 96px; }
 }
+
+/* Founding head: portals sized to the headline, no dead space above it */
+@media (min-width: 960px) {
+  .founding-head.head-split { align-items: center; }
+  .founding-head .head-aside { gap: 18px; }
+  .founding-head .wn-arch { min-height: 250px; padding-top: 24px; }
+  .founding-head .wn-art { max-height: 92px; }
+  .founding-head .founding-intro { text-align: center; margin: 0 auto; max-width: 40ch; }
+}
+/* Opportunity cards: the 100 × 100 figure and its city grid fit inside the card */
+.opp-top { min-width: 0; }
+.opp + .opp .opp-num { font-size: clamp(3rem, 1.4rem + 4.2vw, 6rem); }
+@media (min-width: 960px) and (max-width: 1280px) { .opp + .opp .city-field { width: clamp(96px, 9vw, 130px); } }
