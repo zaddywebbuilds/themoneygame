@@ -1,7 +1,7 @@
 import { Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { content } from '../data/content';
 import { naira, siteConfig } from '../data/siteConfig';
-import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
+import { CountUp, CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich, CtaNote } from '../components/ui';
 import { HeroVideo } from '../components/HeroVideo';
 import { Book3D, ChapterBoard, SevenRing, ThirtyWall, TwoPaths } from '../components/Visuals';
 
@@ -32,6 +32,7 @@ export function Hero() {
             <CTA />
             <PriceTag />
           </div>
+          <CtaNote className="hero-cta-note" />
           <a className="text-link hero-explore" href="#curriculum" data-reveal style={{ ['--d' as string]: '620ms' }}>
             Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
           </a>

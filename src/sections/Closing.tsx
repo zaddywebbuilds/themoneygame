@@ -4,7 +4,7 @@ import { content } from '../data/content';
 import { faqs } from '../data/faq';
 import { futurePricing, offerComparison, valueBreakdown } from '../data/pricing';
 import { naira, siteConfig } from '../data/siteConfig';
-import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
+import { CTA, CtaNote, Eyebrow, Headline, HowToJoin, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { BonusSpines, FoundingPass, TwoVsThirty, VideoReel } from '../components/Visuals';
 
 /* 20 — Meet the author */
@@ -253,6 +253,7 @@ export function RegisterNow() {
           <p className="serif-italic rn-last" data-reveal>
             {c.last}
           </p>
+          <HowToJoin />
           <div className="cta-row" data-reveal>
             <CTA />
             <PriceTag />
@@ -413,8 +414,9 @@ export function FinalCTA() {
             <PriceTag />
           </div>
           <div data-reveal>
-            <CTA className="btn-large">Secure my founding participant slot</CTA>
+            <CTA className="btn-large">Register now and start learning</CTA>
           </div>
+          <CtaNote className="final-cta-note" />
           <p className="small final-join" data-reveal>
             {c.join}
           </p>
@@ -517,7 +519,8 @@ export function StickyBar() {
         <b>{naira(siteConfig.registrationPrice)}</b>
         <small>One-time registration</small>
       </div>
-      <CTA className="sticky-cta">Secure my slot</CTA>
+      <p className="sticky-what">THE MONEY GAME: 30 chapters, 30 explainer videos and 10 bonus eBooks</p>
+      <CTA className="sticky-cta">Register now</CTA>
     </div>
   );
 }

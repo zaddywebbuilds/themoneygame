@@ -169,7 +169,7 @@ function RegisterDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogEl
 }
 
 export function CTA({
-  children = `Secure my ${naira(siteConfig.registrationPrice)} founding participant slot`,
+  children = `Register now for ${naira(siteConfig.registrationPrice)}`,
   variant = 'gold',
   className = '',
 }: {
@@ -351,4 +351,38 @@ export function useDepth() {
     }
     return () => cleanups.forEach((c) => c());
   }, []);
+}
+
+/** One short line under a main button, so every reader knows exactly what the ₦10,000 buys. */
+export function CtaNote({ className = '' }: { className?: string }) {
+  return (
+    <p className={`cta-note ${className}`}>
+      One payment of {naira(siteConfig.registrationPrice)}. You get 30 chapters, 30 explainer videos and 10 bonus eBooks.
+    </p>
+  );
+}
+
+/** Three plain steps from reading to registered. */
+export function HowToJoin() {
+  const steps: [string, string][] = [
+    ['Tap Register Now', 'Use any gold Register Now button on this page.'],
+    [`Pay ${naira(siteConfig.registrationPrice)} once`, 'One registration payment. No monthly fees.'],
+    ['Start learning', 'Get the 30 chapters, the 30 explainer videos and the 10 bonus eBooks.'],
+  ];
+  return (
+    <div className="how-join" data-reveal>
+      <p className="caps how-join-title">How to join in 3 simple steps</p>
+      <ol className="how-join-steps">
+        {steps.map(([t, d], i) => (
+          <li key={i}>
+            <span className="how-join-num">{String(i + 1).padStart(2, '0')}</span>
+            <span className="how-join-text">
+              <strong>{t}</strong>
+              <span>{d}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }

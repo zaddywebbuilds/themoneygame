@@ -2,12 +2,13 @@
 /**
  * Page copy, section by section, in the order the page shows it.
  * Source: THE_MONEY_GAME_Final_Landing_Page_Copy (the client's approved document).
- * Headings are set in title case for the design; wording is unchanged.
+ * Headings are set in title case for the design. On Dec 13 John asked for a copywriter's pass for
+ * Nigerian readers: a few lines were sharpened and the registration call to action made explicit.
  * Inline marks: **bold** and *italic*. In headlines, *italic* becomes the gold italic emphasis.
  */
 export const content = {
   hero: {
-    eyebrow: 'Financial education for everyday Africans',
+    eyebrow: 'Financial education for every Nigerian and African who earns money',
     headline: [
       'Your Parents Taught You',
       'How to Make Money.',
@@ -17,8 +18,9 @@ export const content = {
     subtitle: "The 30 Things Your Parents Were Supposed to Have Taught You About Money — But Perhaps They Didn't.",
     format: 'A 30-Chapter Financial Education eBook + 30 Supporting Explainer Videos',
     intro: [
-      'You went to school. You studied. You graduated. You learned a profession. You got a job, started a business or found another way to earn an income.',
-      'But somewhere along the way, perhaps nobody taught you how to make the money you earn work for you.',
+      'You went to school. You studied. You graduated. You learned a profession. You got a job, started a business or found another hustle to earn an income.',
+      'Yet the alert comes in, rent, school fees, transport and family requests follow, and before month end the money is gone.',
+      'Somewhere along the way, perhaps nobody taught you how to make the money you earn work for you.',
     ],
   },
   offer: {
@@ -54,7 +56,7 @@ export const content = {
       'Your parents sacrificed. Your teachers instructed. Your school prepared you for examinations.',
       'Eventually, you graduated, got a job, started a business or found another way to earn an income.',
       'Then came the real world.',
-      'Suddenly, you had to make decisions about rent, food, transportation, bills, family responsibilities, emergencies, savings, investments and retirement.',
+      'Suddenly, you had to make decisions about rent, food, transport, school fees, bills, family requests, emergencies, savings, investments and retirement.',
       'But here is the uncomfortable question:',
     ],
     question: 'Who taught you how to navigate the financial responsibilities that came with adulthood?',
@@ -135,7 +137,7 @@ export const content = {
       },
       {
         title: 'You May Become Vulnerable to Financial Scams.',
-        body: "When you don't understand how legitimate investments work, unrealistic promises and guaranteed-profit schemes can become particularly attractive.",
+        body: "When you don't understand how legitimate investments work, \"double your money\" promises and guaranteed-profit schemes can look very attractive, until the money disappears.",
       },
       {
         title: 'You May Approach Retirement Without Adequate Preparation.',
