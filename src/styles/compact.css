@@ -50,3 +50,30 @@
   .readwatch-head > .readwatch-sub { grid-column: 2; grid-row: 2; margin: 0 0 10px; padding-left: clamp(24px, 2.6vw, 40px); border-left: 1px solid rgba(143, 107, 39, 0.4); }
   .readwatch-head > .readwatch-format { grid-column: 2; grid-row: 3; padding-left: clamp(24px, 2.6vw, 40px); border-left: 1px solid rgba(143, 107, 39, 0.4); padding-bottom: 6px; }
 }
+
+/* Audience: selected profile card fills the full height of the list */
+@media (min-width: 960px) {
+  .audience-selector .aud-panel { display: flex; flex-direction: column; }
+  .audience-selector .aud-panel > div { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .audience-selector .aud-panel-inner { position: relative; top: auto; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* Different: heading beside the first paragraphs, "Why?" beside its answer */
+@media (min-width: 960px) {
+  .head-split.different-top { grid-template-columns: 1.15fr 0.85fr; align-items: center; row-gap: 14px; }
+  .different-top > .different-intro { display: contents; }
+  .different-top > .different-head { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .different-top .different-intro > p { grid-column: 2; margin: 0; max-width: 60ch; }
+  .different-top .different-intro > p.different-why { grid-column: 1; grid-row: 4; justify-self: end; text-align: right; margin: 0; }
+  .different-top .different-intro > p.different-why,
+  .different-top .different-intro > p.different-why ~ p { padding-top: clamp(18px, 2vw, 28px); margin-top: clamp(10px, 1.2vw, 18px); border-top: 1px solid rgba(232, 200, 130, 0.22); align-self: stretch; display: flex; align-items: center; }
+  .different-top .different-intro > p.different-why ~ p { grid-column: 2; grid-row: 4; }
+  .different-top .different-intro > p.different-why { justify-content: flex-end; }
+}
+
+/* "What we don't promise" heading sits level with its text */
+@media (min-width: 900px) { .not-promise { align-items: center; } }
+
+/* Library shelf: a short second row sits centred, not pushed to the left */
+.shelf-row-2 { display: flex; justify-content: center; align-items: flex-end; }
+.shelf-row-2 > .shelf-book { flex: 0 0 20%; }
