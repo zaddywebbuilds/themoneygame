@@ -1,0 +1,274 @@
+{
+ "images/hero-composition": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   640,
+   1122
+  ]
+ },
+ "images/payday": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   640,
+   1122
+  ]
+ },
+ "images/family-savings": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   640,
+   1122
+  ]
+ },
+ "products/book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/book-cutout": {
+  "w": 816,
+  "h": 1118,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/bundle": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/bundle-cutout": {
+  "w": 1135,
+  "h": 883,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/tablet": {
+  "w": 1500,
+  "h": 1500,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/tablet-cutout": {
+  "w": 756,
+  "h": 1031,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/phone": {
+  "w": 800,
+  "h": 1600,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "products/phone-cutout": {
+  "w": 586,
+  "h": 1065,
+  "widths": [
+   800,
+   1400
+  ]
+ },
+ "books/strategic-thinking-book": {
+  "w": 1080,
+  "h": 995,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/strategic-thinking-devices": {
+  "w": 1080,
+  "h": 731,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/time-compression-book": {
+  "w": 1080,
+  "h": 995,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/time-compression-devices": {
+  "w": 1080,
+  "h": 731,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/hedge-funding-book": {
+  "w": 1080,
+  "h": 995,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/hedge-funding-devices": {
+  "w": 1080,
+  "h": 731,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/one-big-why-book": {
+  "w": 1080,
+  "h": 995,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/one-big-why-devices": {
+  "w": 800,
+  "h": 542,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/social-capital-book": {
+  "w": 1080,
+  "h": 995,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/social-capital-devices": {
+  "w": 800,
+  "h": 542,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/beans-book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/beans-devices": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/ginger-book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/ginger-devices": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/banana-book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/banana-devices": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/snail-book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/snail-devices": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "books/potato-book": {
+  "w": 1500,
+  "h": 1383,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "books/potato-devices": {
+  "w": 1600,
+  "h": 1084,
+  "widths": [
+   800,
+   1080
+  ]
+ },
+ "author/dan-arubasa-1": {
+  "w": 1493,
+  "h": 2029,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "author/dan-arubasa-2": {
+  "w": 876,
+  "h": 1024,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "author/dan-arubasa-3": {
+  "w": 958,
+  "h": 960,
+  "widths": [
+   640,
+   1200
+  ]
+ }
+}

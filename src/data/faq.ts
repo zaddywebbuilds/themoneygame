@@ -1,0 +1,15 @@
+/** All twelve questions and answers, word for word from the client's document. */
+export const faqs: { question: string; answer: string }[] = [
+  { question: "What Exactly Is The Money Game?", answer: "THE MONEY GAME is a financial education product titled *The 30 Things Your Parents Were Supposed to Have Taught You About Money — But Perhaps They Didn't.* It consists of a 30-chapter eBook and 30 corresponding supporting explainer videos." },
+  { question: "What Do I Get When I Register for ₦10,000?", answer: "You get the complete 30-chapter eBook, all 30 supporting explainer videos, 10 additional bonus eBooks worth ₦50,000 and the founding-participant privileges." },
+  { question: "Are the 30 Videos Included?", answer: "Yes. Every chapter has a corresponding supporting explainer video." },
+  { question: "What Are the 10 Bonus eBooks About?", answer: "Five cover agricultural business opportunities: Ginger, Beans, Potatoes, Snail Farming and Banana Processing. The other five cover strategic wealth creation, retirement planning, hedge funding, time compression and social capital." },
+  { question: "What Are the Two Founding-Participant Categories?", answer: "The first 100 African participants across the continent, and the first 100 native participants in each of the 100 participating African cities. These are two distinct participation opportunities." },
+  { question: "Do I Automatically Become a Certified Community Leader When I Register?", answer: "Registration within either founding-participant category qualifies you for the community leadership training and certification pathway. You undergo the applicable training process before certification." },
+  { question: "Can I Become a Community Leader Outside My City?", answer: "Yes. The leadership opportunity can extend to your city or elsewhere across the African continent, subject to the community leadership arrangements." },
+  { question: "How Much Can I Earn as an Affiliate?", answer: "The affiliate commission is 50% of the ₦10,000 registration fee, which equals ₦5,000 for each successful registration you refer. Actual earnings depend on successful sales." },
+  { question: "What Happens When the Founding-Participant Slots Are Exhausted?", answer: "The complete-access founding offer closes. The 30 chapters and their corresponding videos will then be available individually for ₦5,000 per chapter and video." },
+  { question: "How Much Will It Cost to Access All 30 Chapters After the Founding Offer?", answer: "₦150,000 in total, at ₦5,000 per chapter and its corresponding explainer video." },
+  { question: "Will I Still Get the 10 Bonus eBooks After the Founding Offer Ends?", answer: "The 10 bonus eBooks are part of the founding-participant offer. They are not included in the subsequent chapter-by-chapter purchase arrangement." },
+  { question: "Is The Money Game a Get-Rich-Quick Programme?", answer: "No. It is a financial education product. It is designed to help you understand money, make more informed financial decisions and develop a better foundation for your financial future. It does not guarantee investment returns or wealth outcomes." },
+];
