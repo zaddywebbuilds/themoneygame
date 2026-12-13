@@ -464,3 +464,32 @@ section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
 .offer-strip.light + .section.light,
 .section.light + .section.light,
 .section.beige + .section.beige { padding-top: calc(var(--pad-y) * 0.4); }
+
+/* Round 3 — desktop re-check fixes */
+.tv-row, .tv-row > * { min-width: 0; }
+.tv-tiles { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.rn-head > * { min-width: 0; }
+
+@media (min-width: 900px) { .head-split.different-top { align-items: center; } }
+.principle-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.principle-top .principle-num { margin-bottom: 0; }
+.principle-icon { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid rgba(213, 179, 107, 0.35); color: var(--gold-light); transform: rotate(45deg); margin: 0 10px 6px 0; }
+.principle-icon svg { transform: rotate(-45deg); }
+.different-closer { text-align: center; }
+.different-closer .statement { margin-inline: auto; }
+.different-closer .cta-row { justify-content: center; }
+
+@media (min-width: 900px) {
+  .faq-head { align-self: stretch; }
+}
+.faq-mark { display: none; }
+@media (min-width: 900px) {
+  .faq-mark { display: flex; align-items: center; gap: 28px; margin-top: clamp(32px, 4vw, 56px); }
+  .faq-mark-q { font-family: var(--serif); font-style: italic; font-size: clamp(7rem, 5rem + 6vw, 11rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px rgba(143, 107, 39, 0.55); }
+  .faq-mark-grid { display: grid; grid-template-columns: repeat(4, 34px); gap: 6px; }
+  .faq-mark-grid span { height: 34px; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; color: #8f6b27; border: 1px solid rgba(143, 107, 39, 0.3); }
+  .faq-mark-grid span:nth-child(3n + 1) { background: var(--burgundy); color: var(--gold-light); border-color: transparent; }
+}
+
+.inv-emphasis { margin-inline: auto; text-align: center; }
+.inv-starts { max-width: 1080px; margin-inline: auto; }

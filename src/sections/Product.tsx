@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { BookOpen, ChevronsDownUp, ChevronsUpDown, PlayCircle } from 'lucide-react';
+import { BookOpen, ChevronsDownUp, ChevronsUpDown, KeyRound, Landmark, MonitorPlay, PlayCircle, Sprout, TrendingUp, Users } from 'lucide-react';
+
+const principleIcons = [Landmark, KeyRound, MonitorPlay, Users, Sprout, TrendingUp, BookOpen];
 import { content } from '../data/content';
 import { modules } from '../data/curriculum';
 import { audience } from '../data/audience';
@@ -320,7 +322,17 @@ export function Different() {
         <ol className="principles">
           {c.principles.map((p, i) => (
             <li className="principle" key={i} data-reveal style={{ ['--d' as string]: `${(i % 2) * 100}ms` }}>
-              <span className="principle-num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="principle-top">
+                <span className="principle-num">{String(i + 1).padStart(2, '0')}</span>
+                {(() => {
+                  const Icon = principleIcons[i % principleIcons.length];
+                  return (
+                    <span className="principle-icon" aria-hidden="true">
+                      <Icon size={26} strokeWidth={1.2} />
+                    </span>
+                  );
+                })()}
+              </span>
               <h3 className="h3">{p.title}</h3>
               <p>{p.body}</p>
             </li>

@@ -345,6 +345,14 @@ export function Faq() {
           <div className="faq-sticky">
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <Headline id="faq-title" lines={c.headline} className="h1" />
+            <div className="faq-mark" aria-hidden="true" data-reveal>
+              <span className="faq-mark-q">?</span>
+              <span className="faq-mark-grid">
+                {faqs.map((_, i) => (
+                  <span key={i}>{String(i + 1).padStart(2, '0')}</span>
+                ))}
+              </span>
+            </div>
           </div>
         </div>
         <div className="faq-list">
