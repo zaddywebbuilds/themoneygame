@@ -14,10 +14,12 @@ export function measureLayout() {
         return kr.height > 0 && kr.width > 0 && k.children.length === 0 && getComputedStyle(k).visibility !== 'hidden';
       });
       if (!kids.length) return;
-      const top = Math.min(...kids.map((k) => k.getBoundingClientRect().top)) - r.top;
+      const topKid = kids.reduce((a, k) => (k.getBoundingClientRect().top < a.getBoundingClientRect().top ? k : a));
+      const top = topKid.getBoundingClientRect().top - r.top;
+      const who = (topKid.tagName + '.' + (topKid.className && typeof topKid.className === 'string' ? topKid.className.split(' ')[0] : '') + '<' + (topKid.parentElement?.className || '').toString().split(' ')[0]).slice(0, 34);
       const bot = r.bottom - Math.max(...kids.map((k) => k.getBoundingClientRect().bottom));
       const name = (s.className.split(' ').pop() || s.tagName).slice(0, 14);
-      rows.push(`${String(i).padStart(2)} ${name.padEnd(14)} h${Math.round(r.height)} top${Math.round(top)} bot${Math.round(bot)}`);
+      rows.push(`${String(i).padStart(2)} ${name.padEnd(14)} h${Math.round(r.height)} top${Math.round(top)} bot${Math.round(bot)} ${top > 90 ? who : ''}`);
       maxGap = Math.max(maxGap, top, bot);
     });
     // Blank space beside a shorter column: in every row of side-by-side columns,
