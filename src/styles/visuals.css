@@ -456,3 +456,11 @@
 /* Final slogan band: less dead space above and below the one line. */
 .final-closer { margin-top: clamp(40px, 5vw, 72px); padding-top: 28px; }
 section.final-cta, section.final { padding-bottom: clamp(36px, 4vw, 64px); }
+
+/* Clip instead of hide, so sticky media inside these sections follows the copy. */
+.hero, .network, .lle { overflow: clip; }
+
+/* Two sections of the same colour in a row: no double padding between them. */
+.offer-strip.light + .section.light,
+.section.light + .section.light,
+.section.beige + .section.beige { padding-top: calc(var(--pad-y) * 0.4); }
