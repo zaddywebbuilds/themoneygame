@@ -116,6 +116,7 @@ b, strong { font-weight: 650; }
 .rd-prose p + p { margin-top: 0.95em; }
 .rd-prose p { color: var(--ink-soft); }
 .rd-dark .rd-prose p { color: rgba(243, 236, 226, 0.78); }
+.rd-dark .rd-prose strong, .rd-dark .rd-aud-text strong { color: #f3ece2; }
 .rd-prose strong { color: var(--ink); }
 .rd-columns { max-width: none; columns: 2 30ch; column-gap: clamp(28px, 4vw, 64px); }
 .rd-columns p { break-inside: avoid; }
@@ -389,7 +390,8 @@ b, strong { font-weight: 650; }
 .rd-film video { width: 100%; height: auto; aspect-ratio: 448 / 640; background: #000; }
 .rd-discovery-copy .rd-title { margin-bottom: 22px; }
 .rd-nots { margin: 24px 0 14px; display: grid; gap: 6px; }
-.rd-nots li { color: rgba(243, 236, 226, 0.62); text-decoration: line-through; text-decoration-color: rgba(223, 193, 138, 0.5); }
+.rd-nots li { color: rgba(243, 236, 226, 0.66); padding-left: 22px; position: relative; }
+.rd-nots li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 12px; height: 1px; background: var(--gold-soft); opacity: 0.7; }
 .rd-just { font-size: var(--fs-lede); color: #f3ece2; max-width: 52ch; }
 .rd-discovery-closer { font-family: var(--serif); font-size: var(--fs-h3); margin: 30px 0 16px; padding-top: 26px; border-top: 1px solid var(--line-dark); }
 .rd-discovery-closer em { color: var(--gold-soft); }
@@ -522,6 +524,7 @@ b, strong { font-weight: 650; }
 .rd-books li { display: flex; flex-direction: column; }
 .rd-book-cover { display: grid; place-items: end center; aspect-ratio: 4 / 5; padding: 10% 8% 6%; background: linear-gradient(180deg, var(--ivory), var(--champagne)); transition: background-color 0.3s; }
 .rd-book-cover img { width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(37, 28, 25, 0.22)); transition: transform 0.5s var(--ease); }
+.rd-book-cover.is-white img { mix-blend-mode: multiply; filter: none; }
 .rd-book-cover:hover img { transform: translateY(-5px); }
 .rd-book-num { margin-top: 14px; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 650; color: var(--gold-ink); }
 .rd-book-title { font-family: var(--serif); font-weight: 500; font-size: 1.08rem; line-height: 1.3; margin-top: 4px; }

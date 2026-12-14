@@ -63,7 +63,7 @@ function Shelf({ list, title, kicker, photo, photoAlt, open }: { list: Book[]; t
       <ul className="rd-books">
         {list.map((b, i) => (
           <li key={b.slug} data-reveal style={{ ['--d' as string]: `${i * 70}ms` }}>
-            <button type="button" className="rd-book-cover" onClick={() => open(b)} aria-haspopup="dialog" aria-label={`View details: ${b.title}`}>
+            <button type="button" className={`rd-book-cover${b.slug === 'hedge-funding' ? ' is-white' : ''}`} onClick={() => open(b)} aria-haspopup="dialog" aria-label={`View details: ${b.title}`}>
               <Picture name={`books/${b.slug}-cut`} alt="" sizes="(min-width: 1000px) 15vw, 42vw" />
             </button>
             <p className="rd-book-num">Bonus {b.number}</p>
