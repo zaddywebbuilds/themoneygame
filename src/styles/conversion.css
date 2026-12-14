@@ -169,15 +169,15 @@ html { scroll-padding-top: 64px; }
 .hero-lead-text {
   font-family: var(--serif); font-weight: 700; color: var(--white);
   font-size: clamp(1.32rem, 0.95rem + 1.35vw, 2.15rem); line-height: 1.3; letter-spacing: -0.01em;
-  max-width: 54ch; margin: 0; text-wrap: pretty;
+  max-width: none; margin: 0; text-wrap: pretty;
 }
 .hero-lead-greeting { display: block; font-size: 1.28em; line-height: 1.15; margin-bottom: 0.3em; }
 .hero-lead-close { display: block; margin-top: 0.55em; }
 .hero-lead-text em { font-style: italic; font-weight: 700; color: var(--gold-light); }
 .hero-lead + .hero-grid { padding-top: clamp(20px, 2.6vw, 36px); }
 @media (min-width: 960px) {
-  .hero-lead + .hero-grid { padding-top: 26px; border-top: 1px solid rgba(213, 179, 107, 0.16); margin-top: 26px; }
-  .hero-title.h-hero { font-size: clamp(2.2rem, 1.3rem + 2.2vw, 3.3rem); }
+  .hero-lead + .hero-grid { grid-template-columns: 61fr 39fr; padding-top: 26px; border-top: 1px solid rgba(213, 179, 107, 0.16); margin-top: 26px; }
+  .hero-title.h-hero { font-size: clamp(2.1rem, 1rem + 2.1vw, 2.85rem); }
 }
 @media (max-width: 640px) {
   .hero-lead { padding-top: 14px; }
