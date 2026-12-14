@@ -1,8 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>QA</title>
-<style>body{margin:0;background:#777;font:11px sans-serif}.row{display:flex;gap:8px;padding:6px;align-items:flex-start}figure{margin:0;overflow:hidden}figcaption{color:#fff}iframe{border:0;background:#fff;display:block;transform-origin:0 0}</style></head>
+<style>body{margin:0;background:#777;font:11px sans-serif}.row{display:flex;gap:8px;padding:6px;align-items:flex-start}figure{margin:0;overflow:hidden}figcaption{color:#fff;height:14px}iframe{border:0;background:#fff;display:block;transform-origin:0 0}</style></head>
 <body><div class="row" id="r"></div>
 <script>
 var q=new URLSearchParams(location.search);var src=(q.get('src')==='live'?'../':'./')+'?reveal';var h=+(q.get('h')||760);var s=+(q.get('scale')||1);
-var ws=(q.get('w')||'320,360,375,390,414,430').split(',');var offs=(q.get('offs')||'0').split(',');
-ws.forEach(function(w){offs.forEach(function(o){var f=document.createElement('figure');f.style.width=(w*s)+'px';f.style.height=(h*s+14)+'px';f.innerHTML='<figcaption>'+w+'px @'+o+'</figcaption>';var i=document.createElement('iframe');i.width=w;i.height=h;i.style.transform='scale('+s+')';i.src=src;i.onload=function(){var d=i.contentWindow;function go(){d.scrollTo(0,+o);}go();setTimeout(go,600);setTimeout(go,1500);};f.appendChild(i);document.getElementById('r').appendChild(f);});});
+var ws=(q.get('w')||'320,360,375,390,414,430').split(',');var offs=(q.get('offs')||'0').split(',').map(Number);var step=+(q.get('step')||0)||offs.length*h;var page=0;var frames=[];
+function go(){frames.forEach(function(x){var d=x.i.contentWindow;var y=x.o+page*step;try{d.scrollTo(0,y);x.c.textContent=x.w+'px @'+y+' / '+d.document.documentElement.scrollHeight;}catch(e){}});}
+ws.forEach(function(w){offs.forEach(function(o){var f=document.createElement('figure');f.style.width=(w*s)+'px';f.style.height=(h*s+14)+'px';var c=document.createElement('figcaption');f.appendChild(c);var i=document.createElement('iframe');i.width=w;i.height=h;i.style.transform='scale('+s+')';i.src=src;var x={i:i,o:o,w:w,c:c};frames.push(x);i.onload=function(){go();setTimeout(go,700);setTimeout(go,1600);};f.appendChild(i);document.getElementById('r').appendChild(f);});});
+document.addEventListener('keydown',function(e){if(e.key==='n'){page++;go();setTimeout(go,500);}if(e.key==='p'){page=Math.max(0,page-1);go();setTimeout(go,500);}});
 </script></body></html>
