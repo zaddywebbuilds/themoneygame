@@ -799,3 +799,5 @@ b, strong { font-weight: 650; }
 .rd-price { min-width: 0; }
 .rd-price-label { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
 @media (max-width: 380px) { .rd-price-label { letter-spacing: 0.1em; } }
+/* Room under the footer so the WhatsApp button never covers the last line. */
+.rd-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
