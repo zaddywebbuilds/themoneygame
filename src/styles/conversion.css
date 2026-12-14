@@ -180,7 +180,11 @@ html { scroll-padding-top: 64px; }
 .hero-top-actions .hero-actions { margin-bottom: 16px; }
 .hero-top-actions .hero-includes { margin-bottom: 0; }
 
-.hero-lead-eyebrow { color: var(--gold-light); margin-bottom: clamp(14px, 1.6vw, 22px); max-width: 46ch; line-height: 1.55; }
+.hero-lead-eyebrow { color: var(--gold-light); margin-bottom: clamp(14px, 1.6vw, 22px); max-width: 40rem; line-height: 1.55; }
+.hero-top .hero-video-el {
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 46%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 46%, transparent 100%);
+}
 .hero-lead-text { margin: 0; font-size: 1rem; font-weight: 400; max-width: 34em; }
 .hero-lead-text > span { display: block; }
 .hero-lead-greeting {
