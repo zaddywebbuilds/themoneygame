@@ -236,7 +236,7 @@ b, strong { font-weight: 650; }
 }
 
 /* ---------- Letter ---------- */
-.rd-letter-grid { display: grid; gap: 28px 64px; max-width: 980px; }
+.rd-letter-grid { display: grid; gap: 28px 64px; max-width: 900px; margin-inline: auto; }
 @media (min-width: 860px) { .rd-letter-grid { grid-template-columns: 170px 1fr; } }
 .rd-letter-portrait { width: 150px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 4px 4px; background: var(--champagne); }
 .rd-letter-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(0.25) sepia(0.12); }
