@@ -46,7 +46,7 @@ export const siteConfig = {
   commercialVideoWidth: 448,
   commercialVideoHeight: 640,
   commercialVideoHasAudio: true,
-  /** Optional separate 16:9 film for the "Architecture of Wealth" section. Empty shows the still composition. */
+  /** Optional separate 16:9 film for "The Money Game Experience" section. Empty shows the still composition. */
   revealVideoUrl: '',
 
   /** Fill in once confirmed. Left empty on purpose: nothing is invented. */

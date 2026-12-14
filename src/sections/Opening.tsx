@@ -18,10 +18,19 @@ export function Hero() {
         </a>
         <span className="brand-slogan">{siteConfig.slogan}</span>
       </div>
+      <div className="wrap hero-lead" data-reveal>
+        <Eyebrow className="hero-lead-eyebrow">{c.lead.eyebrow}</Eyebrow>
+        <h1 className="hero-lead-text display">
+          <span className="hero-lead-greeting">{c.lead.greeting}</span>{' '}
+          {c.lead.body}{' '}
+          <span className="hero-lead-close">
+            <Rich text={c.lead.close} />
+          </span>
+        </h1>
+      </div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <Eyebrow className="hero-eyebrow">{c.eyebrow}</Eyebrow>
-          <Headline as="h1" lines={c.headline} className="h-hero hero-title" />
+          <Headline as="h2" lines={c.headline} className="h-hero hero-title" />
           <p className="hero-benefit" data-reveal style={{ ['--d' as string]: '380ms' }}>
             {c.benefit}
           </p>
@@ -37,9 +46,6 @@ export function Hero() {
           <a className="text-link hero-explore" href="#curriculum" data-reveal style={{ ['--d' as string]: '620ms' }}>
             Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
           </a>
-          <p className="hero-subtitle serif-italic" data-reveal>
-            {c.subtitle}
-          </p>
           <p className="hero-format caps" data-reveal>
             {c.format}
           </p>

@@ -80,8 +80,8 @@
 
 /* ---------- Call to action, made plain ---------- */
 .cta-note { font-size: var(--fs-small); color: var(--brown-soft); margin-top: 12px; max-width: 46ch; line-height: 1.55; }
-.hero .cta-note { color: rgba(255, 253, 248, 0.72); }
-.final .cta-note { color: rgba(255, 253, 248, 0.72); margin-inline: auto; text-align: center; }
+.hero .cta-note { color: rgba(255, 253, 248, 0.88); }
+.final .cta-note { color: rgba(255, 253, 248, 0.88); margin-inline: auto; text-align: center; }
 
 .how-join { margin: clamp(22px, 2.6vw, 36px) auto clamp(18px, 2vw, 28px); max-width: 980px; text-align: left; }
 .how-join-title { color: #8f6b27; text-align: center; margin-bottom: 16px; }
@@ -94,7 +94,7 @@
 .how-join-text span { font-size: var(--fs-small); color: var(--brown-soft); line-height: 1.55; }
 
 /* Sticky register bar on every screen size, so the next step is always in view */
-.sticky-what { display: none; margin: 0; flex: 1 1 auto; text-align: center; font-size: 0.82rem; letter-spacing: 0.04em; color: rgba(255, 253, 248, 0.78); }
+.sticky-what { display: none; margin: 0; flex: 1 1 auto; text-align: center; font-size: 0.82rem; letter-spacing: 0.04em; color: rgba(255, 253, 248, 0.92); }
 @media (min-width: 900px) {
   .sticky-bar { display: flex; padding-inline: max(var(--pad-x), calc((100vw - 1240px) / 2)); }
   .sticky-what { display: block; }

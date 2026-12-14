@@ -47,7 +47,7 @@ export function SectionNav() {
 /* What could change when you finally understand money. */
 export function Outcomes() {
   return (
-    <section className="section ivory outcomes" id="outcomes" aria-labelledby="outcomes-title">
+    <section className="section dark outcomes" id="outcomes" aria-labelledby="outcomes-title">
       <div className="wrap">
         <div className="outcomes-head">
           <Eyebrow>What you will learn to do differently</Eyebrow>

@@ -9,6 +9,10 @@ import '@fontsource/playfair-display/latin-400-italic.css';
 import '@fontsource/playfair-display/latin-ext-400-italic.css';
 import '@fontsource/playfair-display/latin-500-italic.css';
 import '@fontsource/playfair-display/latin-ext-500-italic.css';
+import '@fontsource/playfair-display/latin-700.css';
+import '@fontsource/playfair-display/latin-ext-700.css';
+import '@fontsource/playfair-display/latin-700-italic.css';
+import '@fontsource/playfair-display/latin-ext-700-italic.css';
 // Manrope: each subset downloads only when a page character needs it.
 import '@fontsource-variable/manrope/index.css';
 import './base.css';

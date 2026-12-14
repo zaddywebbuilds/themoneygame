@@ -113,7 +113,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-bottom: clamp(18px, 2vw, 28px);
 }
 .eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
-.light .eyebrow, .beige .eyebrow { color: #8a6a2c; }
+.light .eyebrow, .beige .eyebrow { color: #75561f; }
 
 .display {
   font-family: var(--serif);
@@ -137,7 +137,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 640px) { .hl-line { display: inline; } .hl-line::after { content: ' '; } }
 
 .lede { font-size: calc(var(--fs-body) * 1.08); }
-.muted { opacity: 0.78; }
+.muted { opacity: 0.92; }
 .small { font-size: var(--fs-small); line-height: 1.6; }
 .serif-italic { font-family: var(--serif); font-style: italic; }
 .caps {

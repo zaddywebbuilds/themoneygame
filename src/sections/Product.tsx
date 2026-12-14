@@ -11,7 +11,7 @@ import { track } from '../analytics';
 import { CTA, Eyebrow, Headline, Paras, Picture, PriceTag, Rich } from '../components/ui';
 import { BrandPlate, ModuleWheel, SixtyField, TenReaders } from '../components/Visuals';
 
-/* 08 — The architecture of wealth (cinematic reveal) */
+/* 08 — The Money Game Experience (cinematic reveal) */
 export function Reveal() {
   const c = content.reveal;
   return (
@@ -19,7 +19,7 @@ export function Reveal() {
       <div className="wrap">
         <Eyebrow className="reveal-eyebrow">{c.eyebrow}</Eyebrow>
         <h2 id="reveal-title" className="sr-only">
-          The architecture of wealth
+          The Money Game Experience
         </h2>
         <div className="reveal-grid">
           <div className="reveal-media tilt-glare" data-reveal="image" data-tilt="6">
