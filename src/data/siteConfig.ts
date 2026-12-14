@@ -3,7 +3,7 @@ import { asset } from './asset';
 /**
  * Central configuration. Change values here and every section of the page follows.
  *
- * paymentUrl: paste the payment or registration link (for example a Paystack page).
+ * paymentUrl: the Selar checkout page. Selar is the platform used for payment.
  *   While it is empty, every registration button opens an offer summary that explains
  *   registration is not open yet. No payment is ever simulated.
  */
@@ -19,9 +19,9 @@ export const siteConfig = {
   futureChapterPrice: 5000,
   bonusBookValue: 5000,
   affiliateCommissionRate: 0.5,
-  paymentUrl: '',
+  paymentUrl: 'https://selar.com/nz2k1o4ev7',
   /** Verified WhatsApp number in international form, e.g. 2348012345678. Empty hides every WhatsApp button. */
-  whatsappNumber: '',
+  whatsappNumber: '2348164734124',
   whatsappMessage: 'Hello, I am interested in The Money Game and would like to ask a question before registering.',
   supportEmail: '',
 
