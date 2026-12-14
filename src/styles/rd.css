@@ -26,7 +26,7 @@
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --fs-hero: clamp(2.25rem, 1.4rem + 2.6vw, 4.05rem);
+  --fs-hero: clamp(2.1rem, 1.35rem + 2vw, 3.35rem);
   --fs-h2: clamp(1.875rem, 1.3rem + 1.9vw, 3.2rem);
   --fs-h2-md: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
   --fs-h3: clamp(1.375rem, 1.12rem + 0.85vw, 2rem);
@@ -196,11 +196,11 @@ b, strong { font-weight: 650; }
   padding-top: 68px;
   overflow: hidden;
 }
-.rd-hero-grid { display: grid; align-items: center; gap: 24px 48px; min-height: min(calc(100svh - 68px), 900px); padding-block: 28px 40px; }
+.rd-hero-grid { display: grid; align-items: center; gap: 24px 48px; min-height: min(calc(100svh - 68px), 860px); padding-block: 24px 40px; }
 @media (min-width: 960px) { .rd-hero-grid { grid-template-columns: 48fr 52fr; } }
-.rd-hero-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-hero); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; max-width: 17ch; }
+.rd-hero-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-hero); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; max-width: 21ch; }
 .rd-hero-title em { display: block; font-style: italic; color: var(--gold-soft); margin-top: 0.12em; }
-.rd-hero-benefit { font-size: var(--fs-lede); line-height: 1.6; color: rgba(243, 236, 226, 0.78); max-width: 52ch; margin-top: 24px; }
+.rd-hero-benefit { font-size: var(--fs-body); line-height: 1.65; color: rgba(243, 236, 226, 0.78); max-width: 52ch; margin-top: 24px; }
 .rd-hero-row { display: flex; flex-wrap: wrap; margin-top: 26px; border-block: 1px solid var(--line-dark); }
 .rd-hero-row li { padding: 12px 22px 12px 0; margin-right: 22px; font-size: 0.86rem; letter-spacing: 0.04em; color: rgba(243, 236, 226, 0.8); border-right: 1px solid var(--line-dark); }
 .rd-hero-row li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
@@ -213,8 +213,8 @@ b, strong { font-weight: 650; }
 .rd-hero-visual { position: relative; display: grid; place-items: center; }
 .rd-hero-img {
   width: 100%; max-width: 620px; max-height: calc(100svh - 120px); object-fit: contain;
-  -webkit-mask-image: radial-gradient(ellipse 72% 74% at 52% 48%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 74% at 52% 48%, #000 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 64% at 54% 50%, #000 52%, transparent 96%);
+  mask-image: radial-gradient(ellipse 66% 64% at 54% 50%, #000 52%, transparent 96%);
 }
 .rd-hero .hero-video { width: min(100%, 430px); margin-inline: auto; }
 .rd-hero .hero-video-el { width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 46%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 46%, transparent 100%); }
