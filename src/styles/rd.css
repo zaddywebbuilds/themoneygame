@@ -801,3 +801,5 @@ b, strong { font-weight: 650; }
 @media (max-width: 380px) { .rd-price-label { letter-spacing: 0.1em; } }
 /* Room under the footer so the WhatsApp button never covers the last line. */
 .rd-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+/* Phones: stack the two prices with "or" centred between them. */
+@media (max-width: 559px) { .rd-compare-figs { flex-direction: column; gap: 14px; } .rd-compare-figs > div { max-width: none; } }
