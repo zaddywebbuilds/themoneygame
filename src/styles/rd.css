@@ -796,3 +796,6 @@ b, strong { font-weight: 650; }
 @media (max-width: 639px) { .rd-package-list { grid-template-columns: minmax(0, 1fr); } }
 .rd-input input { width: 100%; min-width: 0; box-sizing: border-box; }
 .rd-package-group li, .rd-table td { overflow-wrap: anywhere; }
+.rd-price { min-width: 0; }
+.rd-price-label { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+@media (max-width: 380px) { .rd-price-label { letter-spacing: 0.1em; } }
