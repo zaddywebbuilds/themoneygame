@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>QA</title>
+<style>body{margin:0;background:#888;font:12px sans-serif}.row{display:flex;gap:12px;padding:10px;align-items:flex-start;overflow-x:auto}figure{margin:0}figcaption{color:#fff;padding:2px 0}iframe{border:0;background:#fff;display:block}</style></head>
+<body><div class="row" id="r"></div>
+<script>
+var q=new URLSearchParams(location.search);var src=q.get('src')==='live'?'../':'./';var h=+(q.get('h')||760);var ws=(q.get('w')||'320,360,375,390,414,430').split(',');var y=q.get('y');
+ws.forEach(function(w){var f=document.createElement('figure');f.innerHTML='<figcaption>'+w+'px</figcaption>';var i=document.createElement('iframe');i.width=w;i.height=h;i.src=src+(q.get('p')||'')+(y?'#'+y:'');if(q.get('scroll')){i.onload=function(){try{i.contentWindow.scrollTo(0,+q.get('scroll'));}catch(e){}}}f.appendChild(i);document.getElementById('r').appendChild(f);});
+</script></body></html>
