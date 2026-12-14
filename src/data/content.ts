@@ -11,9 +11,9 @@ export const content = {
     lead: {
       eyebrow: 'For average income earners who earn anything below ₦500K monthly anywhere across Africa',
       greeting: 'Dear average income earner,',
-      body: "it's important to know that, in spite of the smallness of your current monthly income, it's still very much possible for you to practically build a ₦15 million to ₦300 million investment portfolio in the next 1 year to 20 years.",
-      close:
-        "That's exactly why we're publicly building *THE MONEY GAME EXPERIENCE*: About The 30 Things Your Parents Were Supposed to Have Taught You About Money — But Perhaps They Didn't.",
+      body: "it's important to know that, in spite of the smallness of your current monthly income, it's still very much possible for you to practically build a **₦15 million to ₦300 million** investment portfolio in the next 1 year to 20 years.",
+      close: "That's exactly why we're publicly building *THE MONEY GAME EXPERIENCE*:",
+      closeSub: "About The 30 Things Your Parents Were Supposed to Have Taught You About Money — But Perhaps They Didn't.",
     },
     benefit:
       'Discover how to manage your salary, understand investments, recognise financial scams, prepare for unexpected expenses and start building a financial plan with what you earn today.',

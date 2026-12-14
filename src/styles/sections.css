@@ -56,13 +56,6 @@
   -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 48%, #000 62%, transparent 100%);
   mask-image: radial-gradient(ellipse 78% 82% at 50% 48%, #000 62%, transparent 100%);
 }
-.hero-video-controls { position: absolute; right: 6%; bottom: 7%; display: flex; gap: 8px; }
-.vid-btn {
-  width: 40px; height: 40px; display: grid; place-items: center;
-  background: rgba(8, 7, 7, 0.62); color: var(--gold-light); border: 1px solid rgba(213, 179, 107, 0.45);
-  transition: background-color 0.3s, border-color 0.3s;
-}
-.vid-btn:hover { background: rgba(8, 7, 7, 0.85); border-color: var(--gold); }
 
 @media (min-width: 960px) {
   .hero-grid { grid-template-columns: 52fr 48fr; }
@@ -72,8 +65,7 @@
   .hero-grid { padding-top: 26px; }
   .hero-visual { order: -1; }
   .hero-video { width: min(330px, 78vw); }
-  .hero-video-controls { right: 2%; bottom: 4%; }
-}
+  }
 
 /* ---------- 02 Offer strip ---------- */
 .offer-strip { padding-block: clamp(29px, 3.6vw, 58px) var(--pad-y); }

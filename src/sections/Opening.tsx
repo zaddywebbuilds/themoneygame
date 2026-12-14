@@ -18,45 +18,52 @@ export function Hero() {
         </a>
         <span className="brand-slogan">{siteConfig.slogan}</span>
       </div>
-      <div className="wrap hero-lead" data-reveal>
-        <Eyebrow className="hero-lead-eyebrow">{c.lead.eyebrow}</Eyebrow>
-        <h1 className="hero-lead-text display">
-          <span className="hero-lead-greeting">{c.lead.greeting}</span>{' '}
-          {c.lead.body}{' '}
-          <span className="hero-lead-close">
-            <Rich text={c.lead.close} />
-          </span>
-        </h1>
-      </div>
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <Headline as="h2" lines={c.headline} className="h-hero hero-title" />
-          <p className="hero-benefit" data-reveal style={{ ['--d' as string]: '380ms' }}>
-            {c.benefit}
-          </p>
-          <ul className="hero-includes" data-reveal style={{ ['--d' as string]: '460ms' }}>
+      <div className="wrap hero-top">
+        <div className="hero-lead" data-reveal>
+          <Eyebrow className="hero-lead-eyebrow">{c.lead.eyebrow}</Eyebrow>
+          <h1 className="hero-lead-text">
+            <span className="hero-lead-greeting display">{c.lead.greeting}</span>{' '}
+            <span className="hero-lead-body">
+              <Rich text={c.lead.body} />
+            </span>{' '}
+            <span className="hero-lead-close display">
+              <Rich text={c.lead.close} />
+            </span>{' '}
+            <span className="hero-lead-sub display">{c.lead.closeSub}</span>
+          </h1>
+        </div>
+        <div className="hero-top-visual" data-reveal style={{ ['--d' as string]: '160ms' }}>
+          <HeroVideo />
+        </div>
+        <div className="hero-top-actions" data-reveal style={{ ['--d' as string]: '280ms' }}>
+          <div className="hero-actions">
+            <CTA where="hero">Get the complete Money Game package</CTA>
+            <PriceTag label="One-time payment" />
+          </div>
+          <ul className="hero-includes">
             {c.includes.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <div className="hero-actions" data-reveal style={{ ['--d' as string]: '540ms' }}>
-            <CTA where="hero">Get the complete Money Game package</CTA>
-            <PriceTag label="One-time payment" />
-          </div>
-          <a className="text-link hero-explore" href="#curriculum" data-reveal style={{ ['--d' as string]: '620ms' }}>
-            Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
-          </a>
+        </div>
+      </div>
+      <div className="wrap hero-rest">
+        <div className="hero-rest-head">
+          <Headline as="h2" lines={c.headline} className="h-hero hero-title" />
+        </div>
+        <div className="hero-rest-body">
+          <p className="hero-benefit" data-reveal>
+            {c.benefit}
+          </p>
           <p className="hero-format caps" data-reveal>
             {c.format}
           </p>
-          <div className="hero-intro">
-            <div className="hero-intro-inner measure" data-reveal>
-              <Paras items={c.intro} />
-            </div>
+          <div className="hero-intro-inner" data-reveal>
+            <Paras items={c.intro} />
           </div>
-        </div>
-        <div className="hero-visual" data-reveal style={{ ['--d' as string]: '200ms' }}>
-          <HeroVideo />
+          <a className="text-link hero-explore" href="#curriculum" data-reveal>
+            Explore the 30 chapters <ChevronDown size={16} strokeWidth={1.6} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </header>
