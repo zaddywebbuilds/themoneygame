@@ -45,7 +45,7 @@ export const siteConfig = {
   commercialVideoPoster: asset('/assets/videos/money-game-experience-poster.webp'),
   commercialVideoWidth: 448,
   commercialVideoHeight: 640,
-  commercialVideoHasAudio: true,
+  commercialVideoHasAudio: false,
   /** Optional separate 16:9 film for "The Money Game Experience" section. Empty shows the still composition. */
   revealVideoUrl: '',
 
