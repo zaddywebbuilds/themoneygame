@@ -789,3 +789,10 @@ b, strong { font-weight: 650; }
   .reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; clip-path: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Grid children may shrink below their content on small phones (stops sideways scroll at 320 to 360px). */
+.rd-savings-grid > *, .rd-package-grid > *, .rd-package-list > *, .rd-package-buy > * { min-width: 0; }
+@media (max-width: 959px) { .rd-savings-grid, .rd-package-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .rd-package-list { grid-template-columns: minmax(0, 1fr); } }
+.rd-input input { width: 100%; min-width: 0; box-sizing: border-box; }
+.rd-package-group li, .rd-table td { overflow-wrap: anywhere; }
