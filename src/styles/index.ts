@@ -15,10 +15,4 @@ import '@fontsource/playfair-display/latin-700-italic.css';
 import '@fontsource/playfair-display/latin-ext-700-italic.css';
 // Manrope: each subset downloads only when a page character needs it.
 import '@fontsource-variable/manrope/index.css';
-import './base.css';
-import './ui.css';
-import './sections.css';
-import './visuals.css';
-import './depth.css';
-import './compact.css';
-import './conversion.css';
+import './rd.css';

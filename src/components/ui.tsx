@@ -425,9 +425,9 @@ export function WhatsAppFloat() {
   const href = whatsappHref();
   if (!href) return null;
   return (
-    <a className="wa-float" href={href} target="_blank" rel="noopener" onClick={() => track('whatsapp_enquiry')} aria-label="Ask a question on WhatsApp">
+    <a className="wa-float" href={href} target="_blank" rel="noopener" onClick={() => track('whatsapp_enquiry')} aria-label="Click me to speak with our team on WhatsApp">
       <MessageCircle size={22} strokeWidth={1.7} aria-hidden="true" />
-      <span>Ask a question</span>
+      <span>Click me to speak with our team</span>
     </a>
   );
 }
