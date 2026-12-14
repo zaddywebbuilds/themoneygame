@@ -157,7 +157,7 @@ html { scroll-padding-top: 64px; }
 
 /* ---------- WhatsApp (only renders with a verified number) ---------- */
 .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 55; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; background: #1f7a4d; color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6); }
-@media (max-width: 899px) { .wa-float { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } .wa-float span { display: none; } .wa-float { padding: 13px; } }
+@media (max-width: 899px) { .wa-float { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 12px; gap: 7px; padding: 9px 14px 9px 11px; font-size: 0.76rem; line-height: 1.2; max-width: calc(100vw - 24px); } .wa-float svg { width: 18px; height: 18px; flex: none; } }
 
 /* ---------- Shorter page: tighter section spacing ---------- */
 :root { --pad-y: clamp(36px, 0.9rem + 2.6vw, 72px); }
