@@ -60,7 +60,7 @@ export function Hero() {
     <section className="rd-hero" id="top" aria-labelledby="hero-title">
       <div className="rd-wrap rd-hero-grid">
         <div className="rd-hero-copy">
-          <p className="rd-kicker rd-kicker-light">The financial education you wish you had received earlier</p>
+          <p className="rd-kicker">The financial education you wish you had received earlier</p>
           <h1 id="hero-title" className="rd-hero-title">
             Perhaps, Your Parents Taught You How to Make Money. <em>But Did They Teach You How to Make Money Work for You?</em>
           </h1>
@@ -83,7 +83,7 @@ export function Hero() {
             </p>
             <div className="rd-hero-actions">
               <CTA where="hero">Get the complete package</CTA>
-              <a className="rd-link rd-link-light" href="#curriculum">
+              <a className="rd-link" href="#curriculum">
                 Explore the 30 Lessons <ArrowDown size={15} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
@@ -93,13 +93,16 @@ export function Hero() {
           {layout.heroVideo ? (
             <HeroVideo />
           ) : (
-            <Picture
-              name="images/hero-composition"
-              className="rd-hero-img"
-              alt="THE MONEY GAME by Dan Arubasa: the book, with its tablet and phone editions, in a dark studio."
-              sizes="(min-width: 1000px) 46vw, 92vw"
-              eager
-            />
+            <div className="rd-hero-frame">
+              <Picture
+                name="images/payday"
+                className="rd-hero-photo"
+                alt="A man at his table at night, reading his phone beside a pile of bills."
+                sizes="(min-width: 1000px) 46vw, 92vw"
+                eager
+              />
+              <Picture name="products/book-cutout" className="rd-hero-book" alt="THE MONEY GAME book by Dan Arubasa." sizes="(min-width: 1000px) 14vw, 30vw" eager />
+            </div>
           )}
         </div>
       </div>
