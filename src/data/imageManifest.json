@@ -270,5 +270,85 @@
    640,
    1200
   ]
+ },
+ "books/strategic-thinking-cut": {
+  "w": 595,
+  "h": 814,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/time-compression-cut": {
+  "w": 595,
+  "h": 814,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/hedge-funding-cut": {
+  "w": 567,
+  "h": 802,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/one-big-why-cut": {
+  "w": 595,
+  "h": 814,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/social-capital-cut": {
+  "w": 595,
+  "h": 814,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/beans-cut": {
+  "w": 816,
+  "h": 1117,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/ginger-cut": {
+  "w": 816,
+  "h": 1117,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/banana-cut": {
+  "w": 816,
+  "h": 1117,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/snail-cut": {
+  "w": 816,
+  "h": 1117,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "books/potato-cut": {
+  "w": 816,
+  "h": 1117,
+  "widths": [
+   360,
+   720
+  ]
  }
 }

@@ -1,49 +1,46 @@
-import { RegisterProvider, useDepth, useRevealObserver, WhatsAppFloat } from './components/ui';
-import { Contributions, MoneyCheck, Outcomes, SectionNav } from './sections/Conversion';
-import { Comparison, Consequences, Discovery, Gap, Hero, OfferStrip, SevenConsequences } from './sections/Opening';
-import { Audience, Curriculum, Different, ReadWatch, Reveal } from './sections/Product';
-import { AgricultureBooks, BonusLibrary, WealthBooks } from './sections/Bonuses';
-import { Calculator, Founding, LearnLeadEarn, Network } from './sections/Founding';
-import { Author, CompletePackage, Faq, FinalCTA, Footer, Invitation, RegisterNow, StickyBar } from './sections/Closing';
+import { RegisterProvider, useRevealObserver, WhatsAppFloat } from './components/ui';
+import { layout } from './rd/common';
+import { Header, Hero, Letter } from './rd/Opening';
+import { MoneyCheck, Story, Transformation } from './rd/Story';
+import { Author, Consequences, Generations, Taught } from './rd/Education';
+import { Audience, Curriculum, Different, Discovery, Showcase } from './rd/Product';
+import { Library } from './rd/Library';
+import { LeadEarn, Network, Package, Savings, Window } from './rd/Offer';
+import { Faq, Final, Footer, Invitation, StickyBar } from './rd/Closing';
 
 export default function App() {
   useRevealObserver();
-  useDepth();
   return (
     <RegisterProvider>
-      <a className="skip-link" href="#main">
+      <a className="rd-skip" href="#main">
         Skip to content
       </a>
+      <Header />
+      {layout.letterFirst && <Letter />}
       <Hero />
-      <SectionNav />
       <main id="main">
-        <OfferStrip />
-        <Gap />
-        <Outcomes />
+        {!layout.letterFirst && <Letter />}
+        <Story />
+        <Transformation />
         <MoneyCheck />
         <Author />
-        <Comparison />
+        <Taught />
         <Consequences />
-        <SevenConsequences />
+        <Generations />
         <Discovery />
-        <Reveal />
-        <ReadWatch />
+        <Showcase />
         <Curriculum />
         <Audience />
         <Different />
-        <BonusLibrary />
-        <AgricultureBooks />
-        <WealthBooks />
-        <Contributions />
-        <CompletePackage />
-        <RegisterNow />
-        <Founding />
+        <Library />
+        <Savings />
+        <Package />
+        <Window />
         <Network />
-        <LearnLeadEarn />
-        <Calculator />
+        <LeadEarn />
         <Invitation />
         <Faq />
-        <FinalCTA />
+        <Final />
       </main>
       <Footer />
       <WhatsAppFloat />

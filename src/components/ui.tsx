@@ -381,7 +381,7 @@ export function CtaNote({ className = '' }: { className?: string }) {
 /** Three plain steps from reading to registered. */
 export function HowToJoin() {
   const steps: [string, string][] = [
-    ['Tap Register Now', 'Use any gold Register Now button on this page.'],
+    ['Tap a gold button', 'Any "Get access" or "Get the complete package" button on this page.'],
     [`Pay ${naira(siteConfig.registrationPrice)} once`, 'One registration payment. No monthly fees.'],
     ['Start learning', 'Get the 30 chapters, the 30 explainer videos and the 10 bonus eBooks.'],
   ];
